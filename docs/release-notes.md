@@ -9,6 +9,13 @@ Three patches. Pick **one** and apply it to the unmodified Japanese ROM (do not 
 | `princess-maker-en-bugfix.ips` | The translation + fixes for the original game's own bugs. |
 | `princess-maker-en-questing.ips` | The translation + the bug fixes + a reworked Quest. |
 
+## What's new in v1.2
+
+- The Harvest Festival menu (Go to the Festival / Rest) draws properly: its first item was garbled and its frame ran
+  off the screen (#3).
+- The menu while your daughter has run away (Wait for Her / Pray to Her Star / Items / Status / Profile) shows all
+  five items: they overflowed a 4-line window and showed the wrong labels (#3).
+
 ## Bug fixes (`-bugfix` and `-questing`)
 
 - **The demon deal** (a quest cave): signing his contract outright no longer pays out a leftover sum of gold, and once
