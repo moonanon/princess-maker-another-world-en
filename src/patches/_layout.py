@@ -37,6 +37,7 @@ GFX4 = 0xFA0000  # 41-board-names.py: the festival results boards' rival names, 
 GFX5 = 0xFB0000  # 44-board-daughter-name.py: the bracket's 8x8 katakana font, raw format 0
 WINDOW_SETUP_CODE_AT = 0xDB0EC0  # 15-vwf.py: VWF state reset when a window is set up
 LIST_CURSOR_CODE = 0xDB0E80  # 18-windows.py: the shop list cursor's column
+RUNAWAY_MENU_DESC = 0xDB0F40  # 18-windows.py: the runaway month's 5-line menu window (24 bytes)
 NAME_ENTRY_CODE = 0xDB0E00  # 16-name-entry.py: the Start hook
 E1_HOOK_CODE = 0xDB0940  # the E1 wait's start, hooked at $87:8FD8
 EARLY_HOME_CODE = 0xDB0F80  # src/gamefix/questing/10-reputation.py: going home early grants the days spent

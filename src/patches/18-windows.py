@@ -12,7 +12,7 @@ own line stride, word 11). Each entry is checked against the base ROM bytes, so 
 from collections import Counter
 
 from asm65816 import assemble
-from _layout import LIST_CURSOR_CODE, put, snes_to_rom
+from _layout import LIST_CURSOR_CODE, RUNAWAY_MENU_DESC, put, snes_to_rom
 
 FRAME_CODES = (0xD5, 0xD6)
 MENU_CODES = (0xE5, 0xE6)  # E5/E6 <items> <cursor x> <cursor y> <2 bytes>: the menu cursor's tile position
@@ -28,6 +28,9 @@ WINDOWS = [
     {'what': 'main screen: right-hand menu (talk, topics, ...; 79 uses), grown left; 4 lines, as its frame shows',
      'desc': [0x82AD57], 'old': {'x': 21, 'chars': 7, 'rows': 10}, 'new': {'x': 18, 'chars': 9, 'rows': 8},
      'frame': ((19, 10, 10, None), (16, 10, 13, None)), 'cursor': ((20, 11), (17, 11)), 'tile_room': 0x78},
+    {'what': 'harvest festival: Go to the Festival / Rest, the same spot as the main menu (its frame and cursor are rewritten with it)',
+     'desc': [0x82AD27], 'old': {'x': 21, 'chars': 7, 'rows': 4}, 'new': {'x': 18, 'chars': 9},
+     'frame': None, 'cursor': None, 'tile_room': 0x78},
     {'what': 'shops: item lists (list mode, $400) and the 12 px menus in the same spot, grown 1 tile left (the dialogue box border is at tile 17) and 1 right',
      'desc': SHOP_LISTS + [0x85A608, 0x85A638], 'old': {'x': 21, 'chars': 6}, 'new': {'x': 20, 'chars': 7},
      'frame': ((19, 5, 10, None), (18, 5, 12, None)), 'cursor': ((22, 6), (21, 6)), 'banks': (0xC5, 0xC6),
@@ -92,6 +95,27 @@ def bank_ranges(win: dict) -> list[tuple[int, int]]:
     return [(snes_to_rom(b << 16), snes_to_rom(b << 16) + 0x10000) for b in banks]
 
 
+# The runaway month's menu (Wait for Her ... Profile) is the main menu's window with 5 lines (frame h 10), but the
+# main menu's descriptor now holds 4 lines of 9 characters (its tile room); this menu gets its own copy with 5 lines
+# of 8 (96 px, room for Pray to Her Star), set up by its DC at C0 $4533.
+RUNAWAY_DC = 0xC04533
+RUNAWAY_CHARS, RUNAWAY_ROWS = 8, 10
+
+
+def runaway_menu(rom: bytearray) -> None:
+    o = snes_to_rom(RUNAWAY_DC)
+    if rom[o:o + 5] != bytes.fromhex('DC0057AD82') or rom[o + 12:o + 17] != bytes.fromhex('D5100A0D0A'):
+        raise SystemExit(f'${RUNAWAY_DC:06X} is not the runaway menu window setup')
+    src = snes_to_rom(0x82AD57)
+    desc = bytearray(rom[src:src + 24])
+    desc[2 * WORD['chars']:2 * WORD['chars'] + 2] = RUNAWAY_CHARS.to_bytes(2, 'little')
+    desc[2 * WORD['rows']:2 * WORD['rows'] + 2] = RUNAWAY_ROWS.to_bytes(2, 'little')
+    if tiles(RUNAWAY_CHARS, RUNAWAY_ROWS) > 0x78:
+        raise SystemExit('runaway menu: too many tiles')
+    put(rom, RUNAWAY_MENU_DESC, bytes(desc))
+    rom[o + 2:o + 5] = RUNAWAY_MENU_DESC.to_bytes(3, 'little')
+
+
 def apply(rom: bytearray) -> None:
     frames = cursors = 0
     per_group = Counter()
@@ -129,6 +153,7 @@ def apply(rom: bytearray) -> None:
                         rom[i] = dx
                         cursors += 1
                         per_group[win['what']] += 1
+    runaway_menu(rom)
     o = snes_to_rom(CURSOR_HOOK)
     if rom[o:o + 5] != CURSOR_HOOK_ORIGINAL:
         raise SystemExit(f'${CURSOR_HOOK:06X} is not LDA $A027 / STA $6C')
