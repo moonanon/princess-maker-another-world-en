@@ -3,19 +3,26 @@
 An English translation of *Princess Maker: Legend of Another World*, the 1995 Super Famicom game, with
 optional patches that fix bugs in the original game and rework its Quest mode.
 
+This repository holds the source: the patch code, the English script, the English font and the tools that patch
+**your own copy** of the game. It does not contain the game, and no patch files are released.
+
+The script is localized rather than translated word for word: it aims to read the way a good English release of a
+Super Nintendo game from the mid-90s would, with natural dialogue, each character's own voice, and short menu words,
+while keeping the meaning, the jokes and the tone of the Japanese. The text is drawn in a new variable-width font, and
+menus, status screens, the festival boards, the item cards and other text drawn as graphics are redrawn in English.
+
+**The whole game is fully playable in English.** Issue reports are welcome, whether it's a bug or a line that reads
+awkwardly. I tend to keep refining things, so there may be further releases, but the patch is perfectly playable as it
+is.
+
+# About the Game
+
 Something of a slimmed-down take on *Princess Maker 2*, *Legend of Another World* has you raise Melody Blue, a girl
 from the faery realm. Ten years ago you were the kingdom's greatest swordsman, fated to die in battle, until the Faery
 King saved your life. Now a girl with no memory has been found at the edge of a forest, a white stag at her side, and
 the stag turns out to be a faery who brings the Faery King's request: that you raise her as your own daughter. As the
 old hero, you take in a foster daughter, with the stag as your butler, and for eight years, from age ten to eighteen,
 you choose her lessons, jobs, quests and vacations. How you raise her decides which of dozens of endings she reaches.
-
-This repository holds the source: the patch code, the English script, the English font and the tools that patch
-**your own copy** of the game. It does not contain the game, and no patch files are released.
-
-**The whole game is fully playable in English.** Issue reports are welcome, whether it's a bug or a line that reads
-awkwardly. I tend to keep refining things, so there may be further releases, but the patch is perfectly playable as it
-is.
 
 ## Screenshots
 
@@ -128,14 +135,7 @@ The hair patch, before and after:
 - **Restored birthday events** (unused in the original): at the start of a birthday month, Raphael or your daughter now announces the coming birthday (hers, yours,
   or a joint party). The scenes are in the original game, finished, but nothing ever played them.
 
-## The translation
-
-The script is localized rather than translated word for word: it aims to read the way a good English release of a
-Super Nintendo game from the mid-90s would, with natural dialogue, each character's own voice, and short menu words,
-while keeping the meaning, the jokes and the tone of the Japanese. The text is drawn in a new variable-width font, and
-menus, status screens, the festival boards, the item cards and other text drawn as graphics are redrawn in English.
-
-### AI disclosure
+## AI disclosure
 
 AI was used to make this translation. Local LLMs translated every line from the Japanese with corrections by a human editor. 
 Claude also helped with the reverse engineering: the patch code, the redrawn lettering, the build tools, and additional tooling.
