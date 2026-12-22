@@ -122,7 +122,7 @@ PUNCT = str.maketrans({'\u2018': "'", '\u2019': "'", '\u201c': '"', '\u201d': '"
 
 
 def normalize(text: str) -> str:
-    """A machine draft with typographic punctuation and accents reduced to the font's plain ASCII."""
+    """Text with typographic punctuation and accents, reduced to the font's plain ASCII."""
     text = unicodedata.normalize('NFKD', text.translate(PUNCT))
     return ''.join(c for c in text if not unicodedata.combining(c))
 

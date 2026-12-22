@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = Path(__file__).resolve().parents[2] / 'src' / 'font' / 'festival-banner.png'
-FONT = '/usr/share/fonts/google-crosextra-caladea-fonts/Caladea-Bold.ttf'
+FONT = OUT.parent / 'Caladea-Bold.ttf'
 LINES, SIZE, W, H = ['Harvest', 'Festival'], 21, 96, 32  # 14 px a line: neither word has a descender
 
 

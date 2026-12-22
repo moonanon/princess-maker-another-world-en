@@ -156,6 +156,8 @@ punctuation) are stored as a mask with every Japanese letter replaced by `x`.
 
 ## Credits
 
+The festival banner's lettering is [Caladea](src/font/caladea-LICENSE.txt) (Apache License 2.0).
+
 Thanks to the excellent [Bapsago](https://www.youtube.com/@bapsago) for documenting several of the original game's bugs
 fixed here.
 

@@ -43,20 +43,72 @@ def condensed_label(key: str, entry: dict, text: str) -> bool:
         return False
     if (entry.get('table') or '').startswith('C7:0A8F['):  # the stat names the panels print (88:9530: DE <name> DB)
         return True
+    if key == 'C7:6D98':  # the vacation box's first stat: the 4-character window takes the condensed set, as its Stress below does
+        return True
     return bank == 0xC7 and 0x11EC <= off < 0x6000 and not entry.get('table')
 
 
 LABEL_CHARS, CHAR_PX = 12, 12  # a Japanese run this short is a label or menu item
 MAX_LINE_PX = 16 * CHAR_PX  # the widest window seen: 16 characters a line
-# String tables left Japanese: the item list draws garbled in its (staged-tile) list window; the others are data
-# fragments the dump took for text
-TABLES_OFF = {'C7:0796', 'C7:07B4', 'C7:0DEC', 'C7:1109', 'C7:1151'}
 # Runs the dump took for text that are really a control code's arguments: never replaced. C7:6D8D / C7:6D8F are the
 # vacation stat box's `DC 04 C7:6A5C` window setup (C7:6D8E); English there set window $DF and wiped $7F:0000-3FFF.
 NOT_TEXT = {'C7:6D8D', 'C7:6D8F'}
 MARKER = re.compile(r'\[(?:name|num)(\d+)\]')
 PUNCT_ONLY = re.compile(r'[*\u2026\-,.!?\u00a1\u00bf\u3000 ]+')  # on the mask (export_script.py): the Japanese punctuation as placeholders
 LEADING = re.compile(r'^(?:\{D([0-2])\})+')
+
+
+def check_problems(problems: dict[str, str]) -> None:
+    """Fail the build when English written in the script stays Japanese in the ROM (too wide, rejected, no room), unless the
+    entry is listed with a reason in src/text/known-problems.json. A Japanese label on screen is a bug, never a warning."""
+    known = json.loads((REPO / 'src' / 'text' / 'known-problems.json').read_text()) if (REPO / 'src' / 'text' / 'known-problems.json').exists() else {}
+    bad = {k: v for k, v in problems.items() if k not in known}
+    stale = [k for k in known if k not in problems]
+    for k in stale:
+        print(f'  known-problems.json: {k} no longer fails; remove it')
+    if bad:
+        raise SystemExit('English left Japanese in the ROM (fix the text or window, or list it in src/text/known-problems.json):\n'
+                         + '\n'.join(f'  {k}: {v}' for k, v in sorted(bad.items())))
+
+
+def style_faults(jp: str, text: str) -> list[str]:
+    """House punctuation rules a program can judge (jp: the layout mask, which keeps the Japanese punctuation)."""
+    if not re.search(r'[A-Za-z0-9]', text):  # a box of only dots or "...!": a silence or a gasp
+        return ['silence of more than six dots'] if re.search(r'\.{7,}', text) else []
+    bad = []
+    if re.search(r'\.{4,}', text):
+        bad.append('more than three dots')
+    if re.search(r'\.\.\.!(?!\?)', text):
+        bad.append('"...!"')
+    if re.match(r'\s*\.\.\.(?=\s*[A-Za-z])[^.?!]*!', text):
+        bad.append('leading "..." before "!"')
+    if re.search(r'[~*]', text) and not re.search(r'[~*\u301c\uff5e\uff0a]', jp):
+        bad.append('tilde or asterisk')
+    return bad
+
+
+UNCHECKED = REPO / 'src' / 'text' / 'unchecked-windows.txt'
+
+
+def check_unchecked(unchecked: set[str]) -> None:
+    """A ratchet on English the layout check can't judge (its window is set by game code): src/text/unchecked-windows.txt
+    lists the keys allowed today. A new one fails the build (trace its window into tools/text/window_runs.json); keys
+    that are checked now are reported so the list only shrinks. `--write-unchecked` (env PM_WRITE_UNCHECKED=1) rewrites it."""
+    import os
+    if os.environ.get('PM_WRITE_UNCHECKED') == '1':
+        UNCHECKED.write_text(''.join(k + '\n' for k in sorted(unchecked)))
+        print(f'  wrote {len(unchecked)} keys to {UNCHECKED.name}')
+        return
+    allowed = set(UNCHECKED.read_text().split()) if UNCHECKED.exists() else set()
+    gone = allowed - unchecked
+    if gone:
+        print(f'  {UNCHECKED.name}: {len(gone)} keys are checked now; remove them (PM_WRITE_UNCHECKED=1 rewrites the file)')
+    new = sorted(unchecked - allowed)
+    print(f'  layout: {len(unchecked)} English entries in an unknown window ({len(allowed)} allowed)')
+    if new:
+        raise SystemExit(f'{len(new)} English entries draw in a window the layout check does not know (trace it into '
+                         f'tools/text/window_runs.json, or list it in src/text/{UNCHECKED.name}):\n'
+                         + '\n'.join(f'  {k}' for k in new[:40]) + ('\n  ...' if len(new) > 40 else ''))
 
 
 def entries() -> dict[str, dict]:
@@ -78,20 +130,28 @@ def is_label(entry: dict) -> bool:
 
 
 # Control codes a short run may be stretched over (code -> argument bytes): fixed length, absolute addresses only
-# (not DD natives with inline arguments, not the F0-F9 jumps whose targets are bank-relative words)
+# (not the F0-F9 jumps whose targets are bank-relative words); DD natives are handled in extend_short
 SPAN_CODES = {0xD3: 7, 0xD4: 1, 0xD5: 4, 0xD6: 4, 0xD7: 2, 0xD8: 0, 0xD9: 0, 0xDA: 0, 0xDB: 0, 0xDC: 4, 0xDE: 3,
               0xDF: 3, 0xE0: 2, 0xE1: 0, 0xE2: 3, 0xE3: 2, 0xE4: 1, 0xE5: 5, 0xE6: 5, 0xEF: 0, 0xFC: 0}
 
 
-def extend_short(rom: bytearray, end: int, start: int) -> tuple[bytes, int]:
+def extend_short(rom: bytearray, end: int, start: int, targets: set) -> tuple[bytes, int]:
     """A run under 4 bytes can't take a DF jump: take the control codes after it into the span (until it is 4 bytes)
-    and run copies of them after the English. Returns (copied codes, new resume)."""
+    and run copies of them after the English. Never over a jump target. Returns (copied codes, new resume)."""
     tail, at = bytearray(), end
     while at - start < 4:
-        op = rom[snes_to_rom(at)]
-        if op not in SPAN_CODES or op == 0xE1:
+        if divmod(at, 0x10000) in targets:
             return b'', end
-        n = 1 + SPAN_CODES[op]
+        op = rom[snes_to_rom(at)]
+        if op == 0xDD:  # a native and its inline arguments run as well from the expansion, unless it moves the pointer
+            args, rewrites = script_vm.native_args(int.from_bytes(rom[snes_to_rom(at) + 1:snes_to_rom(at) + 4], 'little'))
+            if rewrites:
+                return b'', end
+            n = 4 + args
+        elif op in SPAN_CODES and op != 0xE1:
+            n = 1 + SPAN_CODES[op]
+        else:
+            return b'', end
         tail += rom[snes_to_rom(at):snes_to_rom(at) + n]
         at += n
         if op in (0xDF, 0xEF, 0xFC):  # EF: 0 bytes, ends a menu's items (vacation, C7:6CD0)
@@ -183,7 +243,7 @@ def blank_and_merge_short(rom: bytearray, merged: dict, in_sentence: set, target
             continue
         if end - start >= 4 or end >> 16 != start >> 16:
             continue
-        if extend_short(rom, end, start)[1] - start >= 4:
+        if extend_short(rom, end, start, targets)[1] - start >= 4:
             continue  # the codes after it make room: the usual detour
         field = next((f for f in _layout.TEXT_FIELDS if entry.get(f)), '')
         if entry.get('nomerge'):  # maybe data, not text: left alone
@@ -349,7 +409,11 @@ def apply(rom: bytearray) -> None:
     alloc = TextAllocator()
     orig = bytes(rom)  # the script as the game shipped it: runs earlier in the loop rewrite bytes later ones look at
     done, waits, gated, skipped, failed = 0, 0, 0, Counter(), []
+    problems: dict[str, str] = {}  # entries with English that did not reach the ROM: the build fails on any not in KNOWN_PROBLEMS
     merged = entries()
+    for key, entry in merged.items():
+        if faults := style_faults(entry.get('jp', ''), entry.get('final') or ''):
+            problems[f'style {key}'] = '; '.join(faults)
     ends = {e['end']: k for k, e in merged.items() if e.get('end')}
     for key, entry in list(merged.items()):  # a sentence whose English can't be built doesn't replace its runs
         if entry.get('subst'):
@@ -359,6 +423,7 @@ def apply(rom: bytearray) -> None:
                     encode_sentence(entry[field], entry['subst'])
             except TextError as e:
                 failed.append(f'{key}: {e}')
+                problems[key] = f'sentence does not encode: {e}'
                 merged[key] = {k: v for k, v in entry.items() if k not in _layout.TEXT_FIELDS}
     in_sentence = {m for k, e in merged.items() if e.get('subst') and any(e.get(f) for f in _layout.TEXT_FIELDS)
                    for m in e['members'] if m != k}
@@ -371,6 +436,8 @@ def apply(rom: bytearray) -> None:
     indented = 0
     joined = 0
     fit = Counter()
+    gates: dict[int, str] = {}  # SNES address of each gate's <px> byte -> entry key (the drive logs `fit` fallbacks by it)
+    unchecked: set[str] = set()  # English whose window the layout check can't find: allowed only if in UNCHECKED
     fit_report: list[str] = []
     notes: dict[str, list[str]] = {'Too long for its box: must be shorter (the box scrolls and the top line is lost)': [],
                                    'A lone word on the last line (reword so the line ends fuller, or shorter)': []}
@@ -392,9 +459,6 @@ def apply(rom: bytearray) -> None:
         if field != 'final' and PUNCT_ONLY.fullmatch(re.sub(r'\{[^}]*\}', '', entry.get('jp', ''))):
             skipped['punctuation only (a drafted "Brace yourself!" for a middle dot between waits)'] += 1
             continue
-        if entry.get('table', '').split('[')[0] in TABLES_OFF:
-            skipped['string table left Japanese'] += 1
-            continue
         if key in NOT_TEXT:
             skipped['not text (control code arguments)'] += 1
             continue
@@ -407,25 +471,30 @@ def apply(rom: bytearray) -> None:
         start = parse_addr(entry.get('_start', key))
         if divmod(start, 0x10000) not in walked and not entry.get('table') and 'resume' not in entry:
             skipped['start is not a script token (inside a code\'s arguments)'] += 1  # a DF there corrupts the code
+            problems[key] = 'start is not a script token: no detour possible'
             continue
         if script_vm.in_data_table(start >> 16, start & 0xFFFF, 4):
             skipped['inside a word table a native reads'] += 1
+            problems[key] = 'inside a word table a native reads: no detour possible'
             continue
         resume = parse_addr(entry.get('resume') or entry['end'])
         if entry.get('table') and 'resume' not in entry and rom[snes_to_rom(resume) - 1] == 0xFC:
             resume -= 1  # a table string's `end` is past its FC terminator: resume on the FC, not the next string
         tail = b''
         if resume - start < 4 and 'resume' not in entry and resume >> 16 == start >> 16:
-            tail, resume = extend_short(rom, resume, start)
+            tail, resume = extend_short(rom, resume, start, targets)
         short_head = resume - start < 4 and 'resume' not in entry and divmod(resume, 0x10000) in targets
         if short_head and not reached_by_jumps_only(walked, divmod(start, 0x10000)):
             skipped['Japanese run under 4 bytes, before a jump target (fallen into, so it cannot move)'] += 1
+            problems[key] = 'run under 4 bytes before a jump target, fallen into: cannot move'
             continue
         if not short_head and (resume >> 16 != start >> 16 and 'resume' not in entry or resume - start < 4 and 'resume' not in entry):
             skipped['Japanese run under 4 bytes'] += 1
+            problems[key] = 'run under 4 bytes (or crosses a bank): no room for a DF'
             continue
         if not short_head and covers_target(start, targets):
             skipped['a jump lands inside the 4 bytes a DF would take'] += 1
+            problems[key] = 'a jump lands inside the 4 bytes a DF would take'
             continue
         table = bool(entry.get('table'))
         list_word = orig[snes_to_rom(start) - 4] == 0xDF or orig[snes_to_rom(resume)] == 0xDF and not table
@@ -437,6 +506,7 @@ def apply(rom: bytearray) -> None:
             if table or px > jp_chars * CHAR_PX:
                 if px > min(MAX_LINE_PX, 255) or resume >> 16 != start >> 16:
                     skipped['draft wider than any box'] += 1
+                    problems[key] = f'English is {px} px, wider than any box (or its bank differs)'
                     continue
                 gate = (px, bytes(rom[snes_to_rom(start):snes_to_rom(resume)]))
         try:
@@ -485,6 +555,7 @@ def apply(rom: bytearray) -> None:
             where = window_of(divmod(start, 0x10000))
             if not where or not where[1]:
                 fit['no window known (set by game code) or not at a line start'] += 1
+                unchecked.add(key)
             else:
                 win = where[0]
                 res = text_layout.simulate(body[:len(body) - len(list_pad)], win)  # the row's pad is meant to cross the edge
@@ -502,6 +573,7 @@ def apply(rom: bytearray) -> None:
                         f'`{key}` ends on **{res.widows[0]}**: {text}')
                 if why and field == 'final' and res.max_lines > win.lines and not res.broken_words and not (menu and res.wraps):
                     fit['final over the box (listed: rewrite it shorter)'] += 1
+                    problems[key] = f'final over its box: {why}'
                     fit_report.insert(0, f'{key} [final] {why}: {text[:60]!r}  <- REWRITE')
                     notes['Too long for its box: must be shorter (the box scrolls and the top line is lost)'].append(
                         f'`{key}` {why}: {text}')
@@ -512,18 +584,21 @@ def apply(rom: bytearray) -> None:
                     fit_report.insert(0, f'{key} [{field}] left Japanese, {why}: {text[:50]!r} in a {win.chars}-character window '
                                          f'({win.limit_px} px; the English alone is {short} px)')
                     skipped[f'draft does not fit its window ({why})'] += 1
+                    problems[key] = f'left Japanese, {why}: {text[:40]!r} is {short} px in a {win.limit_px} px window'
                     continue
             if waits_for_animation(rom, resume):
                 body = bytes([0xDD]) + _layout.NATIVE_CLEAR_WAIT.to_bytes(3, 'little') + body
                 waits += 1
         except TextError as e:
             failed.append(f'{key}: {e}')
+            problems[key] = f'font or box rejected the English: {e}'
             continue
         if not tail and joins_next(rom, merged, key, entry, resume):
             body += bytes([0x01, 0x20])  # the Japanese line break before the next English sentence: a space, so
             resume += 1                  # the VWF wraps the two as one paragraph (no lone word at a line's end)
             joined += 1
         body += tail + bytes([DF]) + resume.to_bytes(3, 'little')
+        gate_at: dict[int, str] = {}
         if gate:
             setup = len(gate[1]) - len(gate[1].lstrip(bytes([0xD0, 0xD1, 0xD2])))
             setup = setup if body.startswith(gate[1][:setup]) else 0  # the window codes in front run before the gate,
@@ -533,11 +608,13 @@ def apply(rom: bytearray) -> None:
             body = (body[:setup] + bytes([0xDD]) + _layout.NATIVE_FIT.to_bytes(3, 'little') + bytes([gate[0]])
                     + fb_at.to_bytes(3, 'little') + body[setup:])
             gated += 1
+            gate_at[setup + 4] = key  # offset in the body of the <px> byte `fit` reads; made absolute when placed
         if short_head:
-            relocate.append((key, start, body))
+            relocate.append((key, start, body, gate_at))
             continue
         at = alloc.alloc(len(body))
         put(rom, at, body)
+        gates.update({at + o: k for o, k in gate_at.items()})
         off = snes_to_rom(start)
         rom[off:off + 4] = bytes([DF]) + at.to_bytes(3, 'little')
         done += 1
@@ -545,13 +622,15 @@ def apply(rom: bytearray) -> None:
             end_ = min(resume, parse_addr(entry['end']))
             if not any(divmod(t, 0x10000) in targets for t in range(start + 4, end_)):
                 dead.append([start + 4, end_])
-    for key, start, body in relocate:  # a short head reached only by jumps: its DF goes in a dead stretch of its bank
+    for key, start, body, gate_at in relocate:  # a short head reached only by jumps: its DF goes in a dead stretch of its bank
         spot = next((d for d in dead if d[0] >> 16 == start >> 16 and d[1] - d[0] >= 4), None)
         if not spot:
             skipped['Japanese run under 4 bytes, before a jump target (no room in its bank)'] += 1
+            problems[key] = 'run under 4 bytes before a jump target: no dead stretch in its bank'
             continue
         at = alloc.alloc(len(body))
         put(rom, at, body)
+        gates.update({at + o: k for o, k in gate_at.items()})
         new = spot[0]
         spot[0] += 4
         rom[snes_to_rom(new):snes_to_rom(new) + 4] = bytes([DF]) + at.to_bytes(3, 'little')
@@ -568,3 +647,8 @@ def apply(rom: bytearray) -> None:
         print('    ' + line)
     for why, n in Counter(f.split(': ', 1)[1] for f in failed).most_common(8):
         print(f'    {n:4d} x {why}')
+    (REPO / 'build').mkdir(exist_ok=True)
+    (REPO / 'build' / 'fit-gates.json').write_text(json.dumps(
+        {'fit_no': f'{_layout.FIT_NO:06X}', 'gates': {f'{a:06X}': k for a, k in sorted(gates.items())}}))
+    check_unchecked(unchecked)
+    check_problems(problems)

@@ -52,6 +52,7 @@ TEXT_FIRST_BANK, TEXT_LAST_BANK = 0xE0, 0xFF  # English script reached by DF det
 TEXT_FIELDS = ['final', 'labels']
 # Script runs another patch module rewrites (16-name-entry.py's date/age picker labels): 20-text.py leaves them alone
 RESERVED_RUNS = {'C7:1173', 'C7:119C', 'C7:11C3'}
+FIT_NO = 0  # the `fit` native's fallback branch (set by 17-natives.py)
 TEXT_SKIP: set[str] = set()  # entry keys left Japanese (build.py --skip, to bisect a bad line)
 FONT_FIRST, FONT_COUNT = 0x20, 0x5F
 # Condensed letters (the overview labels' tiny set, _narrow.py TINY) for stat labels drawn as text: code $01xx with

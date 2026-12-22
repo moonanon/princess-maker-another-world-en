@@ -8,11 +8,41 @@ build/
 __pycache__/
 .show-your-work/
 
-# Private: research notes, the Japanese script, drafting and emulator tooling
+# Local only
 reference/
 src/text/*
 !src/text/script-en.json
+!src/text/known-problems.json
+!src/text/unchecked-windows.txt
 
 # Local test ROMs (ips.py apply); patches are not released
 dist/
 .venv/
+
+# Tools: only what is listed here is part of the repo
+tools/*
+!tools/README.md
+!tools/gfx
+!tools/rom
+!tools/text
+tools/gfx/*
+!tools/gfx/asset_sheet.py
+!tools/gfx/find_asset.py
+!tools/gfx/lz.py
+!tools/gfx/make_banner.py
+!tools/gfx/render_bg.py
+tools/rom/*
+!tools/rom/RomExtract.py
+!tools/rom/asm65816.py
+!tools/rom/build.py
+!tools/rom/disasm.py
+!tools/rom/free_space.py
+!tools/rom/ips.py
+!tools/rom/search_text.py
+tools/text/*
+!tools/text/dump_script.py
+!tools/text/en_text.py
+!tools/text/jp_font.py
+!tools/text/layout.py
+!tools/text/script_vm.py
+!tools/text/window_runs.json

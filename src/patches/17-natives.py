@@ -12,6 +12,7 @@ given during the first, and the chores scene hung). `e1_start` replaces `E1`'s f
 while the English was typing still counts. Any other `E1` behaves as before."""
 
 from asm65816 import assemble
+import _layout
 
 from _layout import E1_HOOK_CODE, NATIVE_CLEAR_WAIT, NATIVE_FIT, put, snes_to_rom
 
@@ -109,8 +110,9 @@ fit_no:
 
 
 def apply(rom: bytearray) -> None:
-    code, _ = assemble(NATIVE_FIT, FIT)
+    code, labels = assemble(NATIVE_FIT, FIT)
     put(rom, NATIVE_FIT, code)
+    _layout.FIT_NO = labels['fit_no']  # 20-text.py writes it to build/fit-gates.json for the drive's fallback log
     code, _ = assemble(NATIVE_CLEAR_WAIT, CLEAR_WAIT)
     put(rom, NATIVE_CLEAR_WAIT, code)
     code, labels = assemble(E1_HOOK_CODE, E1_START_CODE)

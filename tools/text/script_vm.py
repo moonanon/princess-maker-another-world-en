@@ -390,9 +390,14 @@ STRING_TABLE_AREAS = (
 )
 
 
+# Runs of glyph codes inside Japanese text that happen to look like rising pointers: no code reads them as tables.
+NOT_TABLES = {(0xC7, 0x0796), (0xC7, 0x07B4), (0xC7, 0x0DEC), (0xC7, 0x1109), (0xC7, 0x1151)}
+
+
 def all_string_tables() -> list[tuple[int, int, list[int]]]:
     """[(bank, table offset, [string offsets])] over every `STRING_TABLE_AREAS` entry."""
-    return [(bank, table, offsets) for bank, lo, hi in STRING_TABLE_AREAS for table, offsets in string_tables(bank, lo, hi)]
+    return [(bank, table, offsets) for bank, lo, hi in STRING_TABLE_AREAS for table, offsets in string_tables(bank, lo, hi)
+            if (bank, table) not in NOT_TABLES]
 
 
 def read_string(bank: int, off: int) -> tuple[list[int], int]:

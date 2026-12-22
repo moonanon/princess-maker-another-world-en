@@ -6054,42 +6054,6 @@
    "label": false,
    "final": "Which record will you erase?"
   },
-  "C0:3C37": {
-   "end": "C0:3C3C",
-   "jp": "xxxxx",
-   "label": true,
-   "final": "Bourgeois"
-  },
-  "C0:3C3D": {
-   "end": "C0:3C3F",
-   "jp": "xx",
-   "label": true,
-   "final": "Butt"
-  },
-  "C0:3C40": {
-   "end": "C0:3C44",
-   "jp": "xxxx",
-   "label": true,
-   "final": "Yamamoto"
-  },
-  "C0:3C45": {
-   "end": "C0:3C49",
-   "jp": "xxxx",
-   "label": true,
-   "final": "Katsutoshi"
-  },
-  "C0:3C4A": {
-   "end": "C0:3C51",
-   "jp": "xxxxxxx",
-   "label": true,
-   "final": "Naomi Watanabe"
-  },
-  "C0:3C52": {
-   "end": "C0:3C59",
-   "jp": "xxxxxxx",
-   "label": true,
-   "final": "Manabu Takasugi"
-  },
   "C0:3C6F": {
    "end": "C0:3C79",
    "jp": "{D1}xx-!　xx-!",
@@ -24332,12 +24296,6 @@
    "end": "C3:006B",
    "jp": "{D2}",
    "label": true
-  },
-  "C3:006C": {
-   "end": "C3:006E",
-   "jp": "x",
-   "label": true,
-   "final": "Other"
   },
   "C3:006D": {
    "end": "C3:006E",
@@ -48256,19 +48214,19 @@
    "end": "C7:6D18",
    "jp": "x",
    "label": true,
-   "final": "{01 20}"
+   "blank": true
   },
   "C7:6D20": {
    "end": "C7:6D22",
    "jp": "x",
    "label": true,
-   "final": "mountains"
+   "final": "{01 20}mountains"
   },
   "C7:6D26": {
    "end": "C7:6D28",
    "jp": "x",
    "label": true,
-   "final": "sea"
+   "final": "{01 20}sea"
   },
   "C7:6D28": {
    "end": "C7:6D35",
@@ -50206,13 +50164,6 @@
    "jp": "xxxxxxxxxxxxxxxxx***",
    "label": false,
    "final": "{01 20}- what path will she choose..."
-  },
-  "C8:2561": {
-   "end": "C8:2567",
-   "nomerge": true,
-   "jp": "xxxx",
-   "label": true,
-   "final": "Sword"
   },
   "C8:2575": {
    "end": "C8:2576",
@@ -55278,19 +55229,19 @@
    "end": "C8:6860",
    "jp": "x",
    "label": true,
-   "final": "Years go by..."
+   "final": "/"
   },
   "C8:6867": {
    "end": "C8:6869",
    "jp": "x",
    "label": true,
-   "final": "Month."
+   "final": "/"
   },
   "C8:6870": {
    "end": "C8:687B",
    "jp": "x　xxx　　",
    "label": true,
-   "final": "Good morning."
+   "final": "{01 20}{01 20}Sign"
   },
   "C8:6883": {
    "end": "C8:688B",
@@ -55698,12 +55649,6 @@
    "end": "C8:6D95",
    "jp": "　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
    "label": true
-  },
-  "C8:6D9F": {
-   "end": "C8:6DD5",
-   "jp": "x{D2}x{D1}x{D0}xxxxxxxxxxxxxxxxxxxxxxxxxxxxx　　　　　　　　　　　　　　　　　　　",
-   "label": false,
-   "final": "."
   },
   "C8:6DE4": {
    "end": "C8:789F",
@@ -56467,55 +56412,6 @@
    "jp": "xxxx　　",
    "label": true,
    "final": "Seafood"
-  },
-  "C7:05FC": {
-   "table": "C7:0796[0]",
-   "end": "C7:0601",
-   "jp": "xxxx",
-   "label": true,
-   "final": "Bridal Ring"
-  },
-  "C7:0641": {
-   "table": "C7:0796[1]",
-   "end": "C7:0648",
-   "jp": "xxxxx",
-   "label": true,
-   "final": "Rose Crown"
-  },
-  "C7:0656": {
-   "table": "C7:0796[2]",
-   "end": "C7:065C",
-   "jp": "xxx",
-   "label": true,
-   "final": "Golden Egg"
-  },
-  "C7:08DE": {
-   "table": "C7:0796[3]",
-   "end": "C7:08E0",
-   "jp": "x",
-   "label": true,
-   "final": "Get ready!"
-  },
-  "C7:0674": {
-   "table": "C7:07B4[1]",
-   "end": "C7:0677",
-   "jp": "x",
-   "label": true,
-   "final": "Cost."
-  },
-  "C7:06FA": {
-   "table": "C7:07B4[2]",
-   "end": "C7:06FF",
-   "jp": "xxxx",
-   "label": true,
-   "final": "Arian Sword"
-  },
-  "C7:0837": {
-   "table": "C7:07B4[3]",
-   "end": "C7:083C",
-   "jp": "xx　",
-   "label": true,
-   "final": "Pure Bond"
   },
   "C7:0892": {
    "table": "C7:088A[0]",
@@ -57668,33 +57564,6 @@
    "label": true,
    "final": "Dancer"
   },
-  "C7:04FC": {
-   "table": "C7:0DEC[0]",
-   "end": "C7:04FF",
-   "jp": "xx",
-   "label": true,
-   "final": "Bronze Sword"
-  },
-  "C7:053D": {
-   "table": "C7:0DEC[1]",
-   "end": "C7:0542",
-   "jp": "xxxx",
-   "label": true,
-   "final": "Arian Sword"
-  },
-  "C7:05A0": {
-   "table": "C7:0DEC[2]",
-   "end": "C7:05A1",
-   "jp": "",
-   "label": true
-  },
-  "C7:05C5": {
-   "table": "C7:0DEC[3]",
-   "end": "C7:05C9",
-   "jp": "x-x",
-   "label": true,
-   "final": "Patchwork"
-  },
   "C7:0EFD": {
    "table": "C7:0E95[0]",
    "end": "C7:0F02",
@@ -58058,52 +57927,6 @@
    "jp": "xxx",
    "label": true,
    "final": "Dancer"
-  },
-  "C7:0EFC": {
-   "table": "C7:1109[0]",
-   "end": "C7:0F02",
-   "jp": "xxx",
-   "label": true,
-   "final": "Queen"
-  },
-  "C7:0F43": {
-   "table": "C7:1109[1]",
-   "end": "C7:0F45",
-   "jp": "x",
-   "label": true
-  },
-  "C7:1044": {
-   "table": "C7:1109[2]",
-   "end": "C7:104C",
-   "jp": "{DF}xxx",
-   "label": true,
-   "final": "Countess"
-  },
-  "C7:0808": {
-   "table": "C7:1151[0]",
-   "end": "C7:080A",
-   "jp": "　",
-   "label": true
-  },
-  "C7:0866": {
-   "table": "C7:1151[1]",
-   "end": "C7:086E",
-   "jp": "xxxxxx",
-   "label": false,
-   "final": "Demon Ring"
-  },
-  "C7:0867": {
-   "table": "C7:1151[2]",
-   "end": "C7:086E",
-   "jp": "xxxxx",
-   "label": true,
-   "final": "Demon Ring"
-  },
-  "C7:0874": {
-   "table": "C7:1151[3]",
-   "end": "C7:0875",
-   "jp": "",
-   "label": true
   },
   "C8:1EF9": {
    "table": "C8:1EE3[0]",
@@ -60177,7 +60000,7 @@
    ],
    "jp": "[name1]xxxxxxxxxxxxx-x",
    "label": false,
-   "final": "Moved by her work, the Sister"
+   "final": "Moved by [name1]'s work, the Sister"
   },
   "C2:41A2": {
    "end": "C2:41BE",
@@ -72398,21 +72221,6 @@
    "jp": "[num1]xxxxxxxxx",
    "label": false,
    "final": "The result of [num1] days of training:"
-  },
-  "C7:45DE": {
-   "end": "C7:45F5",
-   "subst": [
-    "E245FB45"
-   ],
-   "kind": [
-    "number"
-   ],
-   "members": [
-    "C7:45E2"
-   ],
-   "jp": "[num1]xxxxxxxxxxx***",
-   "label": false,
-   "final": "[num1]No results at all..."
   },
   "C7:4676": {
    "end": "C7:4698",
