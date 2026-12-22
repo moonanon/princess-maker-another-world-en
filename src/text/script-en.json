@@ -49462,13 +49462,14 @@
    "end": "C8:1111",
    "jp": "　xxxxxxxxxxxxxxxxxxx,",
    "label": false,
-   "final": "Looking back on the girlhood I spent with you,"
+   "final": "Looking back on the girlhood I spent with you,",
+   "resume": "C8:1112"
   },
   "C8:1123": {
    "end": "C8:112C",
    "jp": "xxxxxxx",
    "label": false,
-   "final": "I remember studying nothing but"
+   "final": "I remember doing nothing but"
   },
   "C8:1130": {
    "end": "C8:113E",
@@ -49480,25 +49481,25 @@
    "end": "C8:1148",
    "jp": "　xxxxxxxx",
    "label": false,
-   "final": "No other girl studied"
+   "final": "No other girl kept at"
   },
   "C8:114C": {
    "end": "C8:115E",
    "jp": "xxxxxxxxxxxxx",
    "label": false,
-   "final": " as much as I did."
+   "final": "{01 20}the way I did."
   },
   "C8:115F": {
    "end": "C8:1168",
    "jp": "　xxxxxxx",
    "label": false,
-   "final": "I'm sure you hoped I'd make"
+   "final": "I'm sure you hoped I'd become"
   },
   "C8:116C": {
    "end": "C8:1183",
    "jp": "xxxxxxxxxxxxxxxxx",
    "label": false,
-   "final": " my calling."
+   "final": "."
   },
   "C8:1184": {
    "end": "C8:11AD",
@@ -49516,7 +49517,7 @@
    "end": "C8:11FF",
    "jp": "xxxx",
    "label": true,
-   "final": "I remember studying a lot of"
+   "final": "I remember doing a lot of"
   },
   "C8:1203": {
    "end": "C8:1211",
@@ -49528,13 +49529,13 @@
    "end": "C8:121B",
    "jp": "　xxxxxxx",
    "label": false,
-   "final": "I'm sure you hoped I'd make"
+   "final": "I'm sure you hoped I'd become"
   },
   "C8:121F": {
    "end": "C8:1236",
    "jp": "xxxxxxxxxxxxxxxxx",
    "label": false,
-   "final": " my calling."
+   "final": "."
   },
   "C8:1237": {
    "end": "C8:125F",
@@ -49546,7 +49547,7 @@
    "end": "C8:127D",
    "jp": "xxxxxxxxxxxxxxx",
    "label": false,
-   "final": " is the first thing that comes to mind."
+   "final": "{01 20}is the first thing that comes to mind."
   },
   "C8:127E": {
    "end": "C8:129F",
@@ -49558,7 +49559,7 @@
    "end": "C8:12B6",
    "jp": "xxxxxxxxxxxx",
    "label": false,
-   "final": " is what I remember."
+   "final": "{01 20}is what I remember."
   },
   "C8:12B7": {
    "end": "C8:12E2",
@@ -49570,7 +49571,7 @@
    "end": "C8:12F7",
    "jp": "xxxxxxxxxxxx",
    "label": false,
-   "final": "It makes me remember so many things..."
+   "final": "so many things come back to me..."
   },
   "C8:12F8": {
    "end": "C8:1331",
@@ -49606,7 +49607,7 @@
    "end": "C8:13E1",
    "jp": "　xxxx",
    "label": true,
-   "final": "Thanks to that, when it comes to{01 20}"
+   "final": "Thanks to that, when it comes to"
   },
   "C8:13E5": {
    "end": "C8:13FC",
@@ -49636,7 +49637,7 @@
    "end": "C8:147B",
    "jp": "　xxxxxxxx",
    "label": false,
-   "final": "Thanks to that, I've really picked up{01 20}"
+   "final": "Thanks to that, I've really picked up"
   },
   "C8:147F": {
    "end": "C8:1492",
@@ -49666,7 +49667,7 @@
    "end": "C8:1504",
    "jp": "　xxxx",
    "label": true,
-   "final": "Thanks to that, my{01 20}"
+   "final": "Thanks to that, my"
   },
   "C8:1508": {
    "end": "C8:151A",
@@ -49684,7 +49685,7 @@
    "end": "C8:1558",
    "jp": "xxxxxxxxxxxxxxxxxxxxxx***",
    "label": false,
-   "final": ": I still remember the work I did there..."
+   "final": "gave me work I still remember well..."
   },
   "C8:155C": {
    "end": "C8:1587",
@@ -49738,7 +49739,7 @@
    "end": "C8:16C6",
    "jp": "xxxxxxx",
    "label": false,
-   "final": "I remember nothing but{01 20}"
+   "final": "I remember nothing but"
   },
   "C8:16CA": {
    "end": "C8:16DC",
@@ -49750,7 +49751,7 @@
    "end": "C8:16E6",
    "jp": "　xxxxxxxx",
    "label": false,
-   "final": "Why did you make me do so much{01 20}"
+   "final": "Why did you make me do so much"
   },
   "C8:16EA": {
    "end": "C8:16F0",
@@ -49762,7 +49763,7 @@
    "end": "C8:16F5",
    "jp": "　xx",
    "label": true,
-   "final": "Did you want me to become{01 20}"
+   "final": "Did you want me to become"
   },
   "C8:16F9": {
    "end": "C8:1710",
@@ -49780,7 +49781,7 @@
    "end": "C8:174C",
    "jp": "xxxx",
    "label": true,
-   "final": "I remember so much{01 20}"
+   "final": "I remember so much"
   },
   "C8:1750": {
    "end": "C8:1762",
@@ -49792,7 +49793,7 @@
    "end": "C8:1768",
    "jp": "　xxxx",
    "label": true,
-   "final": "Were you trying to make me{01 20}"
+   "final": "Were you trying to make me"
   },
   "C8:176C": {
    "end": "C8:1782",
@@ -49834,7 +49835,7 @@
    "end": "C8:186F",
    "jp": "xxxxxxxxxxxxxxxxxxxxxxxxxx",
    "label": false,
-   "final": "What comes to mind is never being given any lessons at all."
+   "final": "what comes to mind is never being given any lessons at all."
   },
   "C8:1870": {
    "end": "C8:18A7",
@@ -49852,7 +49853,7 @@
    "end": "C8:18EF",
    "jp": "xxxxxxxxxx　xxxx",
    "label": false,
-   "final": "{01 20}was good to me. Thanks to that, I'm confident in my{01 20}"
+   "final": "{01 20}was good to me. Thanks to that, I'm confident in my"
   },
   "C8:18F3": {
    "end": "C8:1905",
@@ -49882,7 +49883,7 @@
    "end": "C8:1962",
    "jp": "　xxxxxxxx",
    "label": false,
-   "final": "Thanks to that, I've really picked up{01 20}"
+   "final": "Thanks to that, I've really picked up"
   },
   "C8:1966": {
    "end": "C8:1977",
@@ -49912,7 +49913,7 @@
    "end": "C8:19CD",
    "jp": "　xx,xxxx",
    "label": false,
-   "final": "Well, thanks to that, my{01 20}"
+   "final": "Well, thanks to that, my"
   },
   "C8:19D1": {
    "end": "C8:19E0",
@@ -49930,7 +49931,7 @@
    "end": "C8:19F9",
    "jp": "xxxxx",
    "label": true,
-   "final": "Back then,{01 20}"
+   "final": "I remember it well."
   },
   "C8:19FD": {
    "end": "C8:1A0C",
@@ -49984,7 +49985,7 @@
    "end": "C8:1B4B",
    "jp": "xxxxxxx",
    "label": false,
-   "final": "It was nothing but{01 20}"
+   "final": "it was nothing but"
   },
   "C8:1B4F": {
    "end": "C8:1B59",
@@ -50002,7 +50003,7 @@
    "end": "C8:1B7B",
    "jp": "　xx",
    "label": true,
-   "final": "You wanted to make me{01 20}"
+   "final": "You wanted to make me"
   },
   "C8:1B7F": {
    "end": "C8:1B9A",
@@ -50018,9 +50019,9 @@
   },
   "C8:1BC9": {
    "end": "C8:1BD0",
-   "jp": "　xxxx",
+   "jp": "xxxx",
    "label": true,
-   "final": "I remember so much{01 20}"
+   "final": "I remember so much"
   },
   "C8:1BD4": {
    "end": "C8:1BE6",
@@ -50032,7 +50033,7 @@
    "end": "C8:1BEC",
    "jp": "　xxxx",
    "label": true,
-   "final": "Were you trying to make me{01 20}"
+   "final": "Were you trying to make me"
   },
   "C8:1BF0": {
    "end": "C8:1C06",
@@ -50062,7 +50063,7 @@
    "end": "C8:1CA1",
    "jp": "xxxxxxxxxxxxx　xxx***",
    "label": false,
-   "final": ". I remember it well. Hehe..."
+   "final": "{01 20}is what I remember well. Hehe..."
   },
   "C8:1CA2": {
    "end": "C8:1CBB",
@@ -50072,9 +50073,9 @@
   },
   "C8:1CC0": {
    "end": "C8:1CEF",
-   "jp": "　xxxxxxxxxxxxxxxxxx　xxxxxxxxxx***xxxxx",
+   "jp": "xxxxxxxxxxxxxxxxxx　xxxxxxxxxx***xxxxx",
    "label": false,
-   "final": "You never let me take a single lesson. You're such a cheapskate, Father... Oh well."
+   "final": "you never let me take a single lesson. You're such a cheapskate, Father... Oh well."
   },
   "C8:1D01": {
    "end": "C8:1D16",
@@ -50086,7 +50087,7 @@
    "end": "C8:1D1E",
    "jp": "***xxxx",
    "label": false,
-   "final": "...Oh, right,"
+   "final": "...Oh, right."
   },
   "C8:1D22": {
    "end": "C8:1D2F",
@@ -50098,13 +50099,13 @@
    "end": "C8:1D4F",
    "jp": "　xxxxxxxxxxxxxxx***　xxxx",
    "label": false,
-   "final": "Working a child to the bone... Thanks to that,"
+   "final": "Working a child to the bone... Thanks to that, I'm confident in my"
   },
   "C8:1D53": {
    "end": "C8:1D7C",
    "jp": "xxxxxxxxxx***　xxxxxxxxxxxxxx***",
    "label": false,
-   "final": "I'm confident in that much, at least... Not that I know what use it is..."
+   "final": ", at least... Not that I know what use it is..."
   },
   "C8:1D80": {
    "end": "C8:1D94",
@@ -50122,7 +50123,7 @@
    "end": "C8:1DCD",
    "jp": "　xxxxxxxxxxxxxxx　xxxxxxxx",
    "label": false,
-   "final": "They sure worked a child hard. Thanks to that, I've picked up{01 20}"
+   "final": "They sure worked a child hard. Thanks to that, I've picked up"
   },
   "C8:1DD1": {
    "end": "C8:1DF3",
@@ -50146,19 +50147,19 @@
    "end": "C8:1E44",
    "jp": "　xxxxxxxxxxxxxx***　xx,xxxx",
    "label": false,
-   "final": "They sure worked a child hard... Well, thanks to that,"
+   "final": "They sure worked a child hard... Well, thanks to that, I picked up some"
   },
   "C8:1E48": {
    "end": "C8:1E68",
    "jp": "xxxxxx,xxxxxxxxxxxxxxx***",
    "label": false,
-   "final": "I learned something, but only halfway, so it's no use..."
+   "final": ", but only halfway, so it's no use..."
   },
   "C8:1E6C": {
    "end": "C8:1E81",
    "jp": "　xxxxxxxxxxxx　xxxxx",
    "label": false,
-   "final": "You made me do part-time work too. Back then,"
+   "final": "You made me do part-time work too. I remember it well."
   },
   "C8:1E85": {
    "end": "C8:1E92",
@@ -57976,28 +57977,28 @@
    "end": "C8:1F07",
    "jp": "xxxxxxx",
    "label": false,
-   "final": "studying science"
+   "final": "science study"
   },
   "C8:1F07": {
    "table": "C8:1EE3[1]",
    "end": "C8:1F11",
    "jp": "xxxxx",
    "label": true,
-   "final": "studying languages"
+   "final": "language study"
   },
   "C8:1F11": {
    "table": "C8:1EE3[2]",
    "end": "C8:1F1B",
    "jp": "xxxxx",
    "label": true,
-   "final": "studying theology"
+   "final": "theology study"
   },
   "C8:1F1B": {
    "table": "C8:1EE3[3]",
    "end": "C8:1F25",
    "jp": "xxxxx",
    "label": true,
-   "final": "studying tactics"
+   "final": "tactics study"
   },
   "C8:1F25": {
    "table": "C8:1EE3[4]",
@@ -58025,14 +58026,14 @@
    "end": "C8:1F4E",
    "jp": "xxxxx",
    "label": true,
-   "final": "etiquette lessons"
+   "final": "etiquette training"
   },
   "C8:1F4E": {
    "table": "C8:1EE3[8]",
    "end": "C8:1F58",
    "jp": "xxxxx",
    "label": true,
-   "final": "painting lessons"
+   "final": "painting practice"
   },
   "C8:1F58": {
    "table": "C8:1EE3[9]",
@@ -58046,7 +58047,7 @@
    "end": "C8:1F6B",
    "jp": "xxxx",
    "label": true,
-   "final": "Quest"
+   "final": "questing"
   },
   "C8:1F81": {
    "table": "C8:1F6B[0]",
@@ -58116,14 +58117,14 @@
    "end": "C8:1FFD",
    "jp": "xxxxxxxxxx",
    "label": false,
-   "final": "Healthy in body and mind"
+   "final": "a girl sound in body and mind"
   },
   "C8:1FFD": {
    "table": "C8:1F6B[10]",
    "end": "C8:200D",
    "jp": "xxxxxxxxx",
    "label": false,
-   "final": "Strong in body and mind"
+   "final": "a girl strong in body and mind"
   },
   "C8:2023": {
    "table": "C8:200D[0]",
@@ -58626,14 +58627,14 @@
    "end": "C8:2351",
    "jp": "xxxxx",
    "label": true,
-   "final": "doing hair"
+   "final": "hairdressing"
   },
   "C8:2351": {
    "table": "C8:2315[5]",
    "end": "C8:235B",
    "jp": "xxxxxxx",
    "label": false,
-   "final": "forging blades"
+   "final": "blade forging"
   },
   "C8:235B": {
    "table": "C8:2315[6]",
@@ -58654,7 +58655,7 @@
    "end": "C8:2379",
    "jp": "xxxxxx",
    "label": false,
-   "final": "minding children"
+   "final": "childminding"
   },
   "C8:2379": {
    "table": "C8:2315[9]",
@@ -58703,7 +58704,7 @@
    "end": "C8:23C1",
    "jp": "xxxxx",
    "label": true,
-   "final": "doing hair"
+   "final": "hairdressing"
   },
   "C8:23C1": {
    "table": "C8:2385[5]",

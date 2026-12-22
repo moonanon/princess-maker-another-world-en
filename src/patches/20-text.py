@@ -60,6 +60,9 @@ LEADING = re.compile(r'^(?:\{D([0-2])\})+')
 
 
 ITEM_NAMES = 'C7:041A['  # the item name table
+# The words the coming-of-age letters print inside a sentence (88:DA47/DA5A/DA6D/DA80: lesson, hoped-for role, employer,
+# skill): drawn mid-line in running text, so they wrap like any word instead of being gated on the room left.
+PROSE_TABLES = tuple(f'C8:{t}[' for t in ('1EE3', '1F6B', '200D', '207E', '20DD', '2179', '2206', '2294', '2315', '2385'))
 STATS_PAGE = (0xC86833, 0xC86CE6)  # the ending's stats page: 16 px cells, 14 a row, each label padded so the numbers line up
 STATS_CELL = 16
 STATS_DOT = 0x85  # the Japanese font's centred dot
@@ -571,7 +574,7 @@ def apply(rom: bytearray) -> None:
         gate = None
         jp_chars = len(re.sub(r'\{[^}]*\}', '', entry.get('jp', '')))
         table = bool(entry.get('table'))  # a table string can be drawn in any window (status, overview): always gated
-        if table or field != 'final' and not entry.get('subst') and not list_word and 0 < jp_chars <= LABEL_CHARS and is_label(entry):  # a reviewed `final` is trusted
+        if table and not entry['table'].startswith(PROSE_TABLES) or not table and field != 'final' and not entry.get('subst') and not list_word and 0 < jp_chars <= LABEL_CHARS and is_label(entry):  # a reviewed `final` is trusted
             px = sum(widths().get(v, 0) for k, v in tokens(normalize(text)) if k == 'ch')
             if table or px > jp_chars * CHAR_PX:
                 if px > min(MAX_LINE_PX, 255) or resume >> 16 != start >> 16:
