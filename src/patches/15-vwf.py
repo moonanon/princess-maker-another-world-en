@@ -75,6 +75,10 @@ nm_not_c7:
         BCC nm_name
         CPY #$A031
         BCS nm_no1
+        PLA
+        PHA
+        CMP #$0008          ; the blank in front of a short number, which is also the name grid's code for the letter 6
+        BEQ nm_no1
         BRA nm_win
 nm_name:
         CPY #$0D01          ; a name ($7E:0D00-0FFF)
@@ -157,8 +161,7 @@ eh_draw:
         PHX                 ; game's new line first, then this letter again, as the game does for its own
         LDA $7E9FC5
         TAX
-        LDA $7E9FA1,X       ; past the limit only (a padded entry; word-wrapped text ends at or under it)
-        CMP $7E9FD1,X
+        JSR row_over
         PLX
         PLA
         BCS eh_fits
@@ -181,6 +184,27 @@ eh_fits:
 eh_ret: JML $878452         ; RTS: back to the text state machine
 eh_ctl:
         JML $878423         ; a control code: the game's path
+
+row_over:                   ; carry clear: window X's line is over, a letter needs a new one first
+        LDA $7E9FA1,X       ; past the limit only (a padded entry; word-wrapped text ends at or under it)
+        CMP $7E9FD1,X
+        BNE ro_over         ; (carry set: under the limit)
+        LDA $7E9F7D,X       ; exactly full: a 16 px window's row (the ending's stats) filled with the game's own blanks
+        AND #$0040          ; is over, or the letter lands off its edge; one our letters filled may have px to spare
+        BNE ro_room
+        LDA $7E9FE3,X
+        CMP $7FF00A
+        BNE ro_full
+        LDA $7FF000
+        AND #$0007
+        BNE ro_room
+ro_full:
+        CLC
+        BRA ro_over
+ro_room:
+        SEC
+ro_over:
+        RTS
 
 vwf_soft:                   ; carry clear when the pen is mid-line where the last letter left it and that wasn't a space
         PHB
@@ -314,6 +338,12 @@ vw_letter:
         LDY $F01C
         JMP vw_next
 vw_notdf:
+        CMP #$00DD          ; DD <native> <addr24>: a number the game prints here is part of the word
+        BNE vw_notdd
+        JSR vw_number
+        BCS vw_notdd        ; (another native: the word ends)
+        JMP vw_next
+vw_notdd:
         LDA [$6C],Y         ; a letter is $01 xx: first byte 1, second the ASCII
         CMP #$0001          ; the soft space $0100 (dropped after a space): measure past it
         BNE vw_notsoft
@@ -354,6 +384,59 @@ vw_fits:
         PLB
         CLC
         RTL
+
+vw_number:                  ; [$6C]:Y at a DD. A left-aligned number printer: its digits' width is added, Y goes past it,
+        PHY                 ; carry clear. Anything else: Y kept, carry set
+        INY
+        LDA [$6C],Y
+        LDX #$00FF          ; 88:8969 two digits, 88:8987 three, 88:89AB four (BCD)
+        CMP #$8969
+        BEQ vn_mask
+        LDX #$0FFF
+        CMP #$8987
+        BEQ vn_mask
+        LDX #$FFFF
+        CMP #$89AB
+        BNE vn_no
+vn_mask:
+        STX $F01C
+        INY
+        INY
+        LDA [$6C],Y
+        AND #$00FF
+        CMP #$0088
+        BNE vn_no
+        INY
+        LDA [$6C],Y
+        TAX
+        INY
+        INY
+        LDA [$6C],Y
+        AND #$00FF
+        CMP #$007E
+        BNE vn_no
+        INY
+        LDA $7E0000,X
+        AND $F01C
+vn_digit:
+        PHA
+        LDA ${WIDTHS + 0x10:06X}   ; the digits are all as wide as "0"
+        AND #$00FF
+        CLC
+        ADC $F018
+        STA $F018
+        PLA
+        LSR A
+        LSR A
+        LSR A
+        LSR A
+        BNE vn_digit
+        PLX                 ; (the old Y)
+        CLC
+        RTS
+vn_no:  PLY
+        SEC
+        RTS
 
 vwf_letter:                 ; A = $01xx; D = 0; DB = $7E
         PHB

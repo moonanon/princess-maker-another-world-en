@@ -27,6 +27,9 @@ from en_text import widths  # noqa: E402
 MARGIN = 2  # 15-vwf.py MARGIN
 NAME = 'Melody'  # a name printed from RAM (DE 7E:xxxx) is measured as the default name
 TRACED = Path(__file__).resolve().parent / 'window_runs.json'
+# A number printed from memory, DD <native> <addr24>, is measured at its longest
+NUMBER_AS = {b'\x69\x89\x88': '00', b'\x87\x89\x88': '000', b'\xAB\x89\x88': '0000', b'\x00\x7F\xDB': '00th'}
+NUMBER = re.compile(rb'\xDD(' + b'|'.join(re.escape(k) for k in NUMBER_AS) + rb').{3}', re.S)
 NEWLINE, WAIT, PAGE, FULL_SPACE = 0xDB, 0xD8, 0xDA, 0x08
 DESCRIPTOR = 0xDC  # DC <window> <24-bit descriptor>: copied by $87:8EA0, the column state reset
 SELECT = 0xE4  # E4 <window>
@@ -88,6 +91,7 @@ def simulate(body: bytes, win: Window, w: dict[str, int] | None = None) -> Resul
     """Lay out `body` (script bytes) from a fresh line of `win`, as the VWF and the game do."""
     w = w or widths()
     body = re.sub(rb'\xDE..\x7E', lambda m: b''.join(bytes([1, ord(c)]) for c in NAME), body, flags=re.S)
+    body = NUMBER.sub(lambda m: b''.join(bytes([1, ord(c)]) for c in NUMBER_AS[m[1]]), body)
     step = 12 if win.px12 else 8
     res = Result(pages=[[0]], text=[['']], breaks=[[]])
     col, px, cont = 0, 0, False

@@ -3657,7 +3657,8 @@
    "end": "C0:0434",
    "jp": "　xx　　xxx",
    "label": false,
-   "final": "{01 20}{01 20}{01 20}Yes{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}No"
+   "final": "Yes|No",
+   "choices": true
   },
   "C0:044B": {
    "end": "C0:0463",
@@ -5235,7 +5236,8 @@
    "end": "C0:2EEA",
    "jp": "　xx　　xxx",
    "label": false,
-   "final": "{01 20}{01 20}{01 20}Yes{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}No"
+   "final": "Yes|No",
+   "choices": true
   },
   "C0:2F08": {
    "end": "C0:2F18",
@@ -6553,13 +6555,13 @@
    "end": "C0:4386",
    "jp": "*",
    "label": true,
-   "final": "."
+   "final": ".{01 20}"
   },
   "C0:438A": {
    "end": "C0:43B2",
    "jp": "xxxxxxxxxxxxxxxx,xxxxxxxxxx",
    "label": false,
-   "final": " is being questioned on suspicion of aiding a gang of robbers."
+   "final": "{01 20}is being questioned on suspicion of aiding a gang of robbers."
   },
   "C0:43BC": {
    "end": "C0:43D1",
@@ -7592,7 +7594,7 @@
    "end": "C0:52F9",
    "jp": "***xxx",
    "label": false,
-   "final": "...We're going home."
+   "final": "{01 20}We're going home."
   },
   "C0:5307": {
    "end": "C0:5309",
@@ -8314,7 +8316,8 @@
    "end": "C1:0266",
    "jp": "　xx　　xxx",
    "label": false,
-   "final": "{01 20}{01 20}{01 20}Yes{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}No"
+   "final": "Yes|No",
+   "choices": true
   },
   "C1:027A": {
    "end": "C1:0280",
@@ -8332,7 +8335,8 @@
    "end": "C1:0298",
    "jp": "　xx　　xxx",
    "label": false,
-   "final": "{01 20}{01 20}{01 20}Yes{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}No"
+   "final": "Yes|No",
+   "choices": true
   },
   "C1:02AC": {
    "end": "C1:02B2",
@@ -8350,7 +8354,8 @@
    "end": "C1:02CC",
    "jp": "　xx　　xxx",
    "label": false,
-   "final": "{01 20}{01 20}{01 20}Yes{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}No"
+   "final": "Yes|No",
+   "choices": true
   },
   "C1:02DA": {
    "end": "C1:02E8",
@@ -9246,13 +9251,13 @@
    "end": "C1:0E2E",
    "jp": "x*",
    "label": true,
-   "final": "Thank"
+   "final": "{01 20}Thank"
   },
   "C1:0E31": {
    "end": "C1:0E34",
    "jp": "x*",
    "label": true,
-   "final": "you"
+   "final": "{01 20}you"
   },
   "C1:0E37": {
    "end": "C1:0E38",
@@ -9348,13 +9353,13 @@
    "end": "C1:0F32",
    "jp": "x*",
    "label": true,
-   "final": "Thank"
+   "final": "{01 20}Thank"
   },
   "C1:0F35": {
    "end": "C1:0F38",
    "jp": "x*",
    "label": true,
-   "final": "you"
+   "final": "{01 20}you"
   },
   "C1:0F3B": {
    "end": "C1:0F3C",
@@ -10728,7 +10733,8 @@
    "end": "C1:236C",
    "jp": "　xx　　xxxx",
    "label": false,
-   "final": "{01 20}{01 20}{01 20}Yes{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}No"
+   "final": "Yes|No",
+   "choices": true
   },
   "C1:2384": {
    "end": "C1:238B",
@@ -11636,7 +11642,8 @@
    "end": "C1:3182",
    "jp": "　xxxx　xxxx",
    "label": false,
-   "final": "{01 20}{01 20}{01 20}Change{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}Leave It"
+   "final": "Change|Leave It",
+   "choices": true
   },
   "C1:31A2": {
    "end": "C1:31AA",
@@ -11714,7 +11721,8 @@
    "end": "C1:332A",
    "jp": "　xxxx　xxxx",
    "label": false,
-   "final": "{01 20}{01 20}{01 20}Change{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}Leave It"
+   "final": "Change|Leave It",
+   "choices": true
   },
   "C1:334B": {
    "end": "C1:3362",
@@ -12440,19 +12448,19 @@
    "end": "C1:3B58",
    "jp": "x*",
    "label": true,
-   "final": "me?"
+   "final": "{01 20}me?"
   },
   "C1:3B5B": {
    "end": "C1:3B5D",
    "jp": "x*",
    "label": true,
-   "final": "You"
+   "final": "{01 20}You"
   },
   "C1:3B60": {
    "end": "C1:3B62",
    "jp": "x?",
    "label": true,
-   "final": "wish"
+   "final": "{01 20}wish"
   },
   "C1:3B65": {
    "end": "C1:3B7D",
@@ -12805,37 +12813,37 @@
    "end": "C1:40C5",
    "jp": "xxxxx",
    "label": true,
-   "final": "healthy,"
+   "final": "healthy,{01 20}"
   },
   "C1:40C9": {
    "end": "C1:40CF",
    "jp": "xxxx",
    "label": true,
-   "final": "strong,"
+   "final": "strong,{01 20}"
   },
   "C1:40D3": {
    "end": "C1:40D8",
    "jp": "xxxx",
    "label": true,
-   "final": "smart,"
+   "final": "smart,{01 20}"
   },
   "C1:40DC": {
    "end": "C1:40E5",
    "jp": "xxxxx",
    "label": true,
-   "final": "refined,"
+   "final": "refined,{01 20}"
   },
   "C1:40E9": {
    "end": "C1:40F2",
    "jp": "xxxxx",
    "label": true,
-   "final": "grown-up,"
+   "final": "grown-up,{01 20}"
   },
   "C1:40F6": {
    "end": "C1:40FE",
    "jp": "xxxxx",
    "label": true,
-   "final": "devout,"
+   "final": "devout,{01 20}"
   },
   "C1:4102": {
    "end": "C1:4117",
@@ -15107,63 +15115,73 @@
    "end": "C2:01FB",
    "jp": "xxxx",
    "label": true,
-   "final": "Young Officer"
+   "final": "Young Officer",
+   "nopad": true
   },
   "C2:022D": {
    "end": "C2:0233",
    "jp": "xxx",
    "label": true,
-   "indent": 4,
-   "final": "Jester"
+   "final": "Jester",
+   "nopad": true,
+   "indent": 0
   },
   "C2:0265": {
    "end": "C2:026B",
    "jp": "xxx",
    "label": true,
-   "indent": 4,
-   "final": "Jester"
+   "final": "Jester",
+   "nopad": true,
+   "indent": 0
   },
   "C2:026C": {
    "end": "C2:0274",
    "jp": "xxxx",
    "label": true,
-   "final": "Young Officer"
+   "final": "Young Officer",
+   "nopad": true
   },
   "C2:0299": {
    "end": "C2:029D",
    "jp": "xx",
    "label": true,
-   "final": "Gatekeeper"
+   "final": "Gatekeeper",
+   "nopad": true
   },
   "C2:029E": {
    "end": "C2:02A6",
    "jp": "xxxx",
    "label": true,
-   "final": "Royal Guard"
+   "final": "Royal Guard",
+   "nopad": true
   },
   "C2:02A7": {
    "end": "C2:02AB",
    "jp": "xx",
    "label": true,
-   "final": "General"
+   "final": "General",
+   "nopad": true
   },
   "C2:02AC": {
    "end": "C2:02B0",
    "jp": "xx",
    "label": true,
-   "final": "Minister"
+   "final": "Minister",
+   "nopad": true
   },
   "C2:02B1": {
    "end": "C2:02B5",
    "jp": "xx",
    "label": true,
-   "final": "Queen"
+   "final": "Queen",
+   "nopad": true
   },
   "C2:02B6": {
    "end": "C2:02BA",
    "jp": "xx",
    "label": true,
-   "final": "King"
+   "final": "King",
+   "nopad": true
   },
   "C2:02D7": {
    "end": "C2:02FE",
@@ -16723,7 +16741,8 @@
    "end": "C2:1256",
    "jp": "{D2}{D1}　xx　xxx",
    "label": false,
-   "final": "{01 20}{01 20}{01 20}Yes{01 20}{01 20}{01 20}{01 20}{01 20}No"
+   "final": "Yes|No",
+   "choices": true
   },
   "C2:1279": {
    "end": "C2:1287",
@@ -16759,7 +16778,7 @@
    "end": "C2:12DE",
    "jp": "***xxxx",
    "label": false,
-   "final": "...That's a shame."
+   "final": "{01 20}That's a shame."
   },
   "C2:12E8": {
    "end": "C2:130B",
@@ -16822,7 +16841,8 @@
    "end": "C2:13A8",
    "jp": "{D2}{D1}　xx　xxx",
    "label": false,
-   "final": "{01 20}{01 20}{01 20}Yes{01 20}{01 20}{01 20}{01 20}{01 20}No"
+   "final": "Yes|No",
+   "choices": true
   },
   "C2:13CB": {
    "end": "C2:13D9",
@@ -16852,7 +16872,7 @@
    "end": "C2:1421",
    "jp": "***xxx",
    "label": false,
-   "final": "...That's a shame."
+   "final": "{01 20}That's a shame."
   },
   "C2:142C": {
    "end": "C2:142D",
@@ -17402,13 +17422,13 @@
    "end": "C2:1AEF",
    "jp": "xxxxx",
    "label": true,
-   "final": "In a few years,"
+   "final": "In a few years,{01 20}"
   },
   "C2:1AF3": {
    "end": "C2:1B0A",
    "jp": "xxxxxxxxxxxxxxxxx",
    "label": false,
-   "final": " was put in full charge of the shop."
+   "final": "{01 20}was put in full charge of the shop."
   },
   "C2:1B0E": {
    "end": "C2:1B33",
@@ -23067,7 +23087,7 @@
    "end": "C2:5E91",
    "jp": "xxx,",
    "label": true,
-   "final": "In that respect,"
+   "final": "In that respect,{01 20}"
   },
   "C2:5E95": {
    "end": "C2:5E9E",
@@ -24079,13 +24099,13 @@
    "end": "C2:6C0A",
    "jp": "xxxxxx,",
    "label": false,
-   "final": "Some time later,"
+   "final": "Some time later,{01 20}"
   },
   "C2:6C0E": {
    "end": "C2:6C32",
    "jp": "xxxxxxxx,xxxxxxxxxxxxx,",
    "label": false,
-   "final": " returned to her homeland, where tales of her bravery had already spread,"
+   "final": "{01 20}returned to her homeland, where tales of her bravery had already spread,"
   },
   "C2:6C36": {
    "end": "C2:6C4D",
@@ -24341,7 +24361,7 @@
    "end": "C3:00A2",
    "jp": "xxx!",
    "label": true,
-   "final": "Got away!"
+   "final": "{01 20}Got away!"
   },
   "C3:00A9": {
    "end": "C3:00AD",
@@ -27216,7 +27236,11 @@
    "end": "C3:28A9",
    "jp": "xxxxxxxxxxxx?　　　　xx　　xxx",
    "label": false,
-   "final": "Are you sure about this? Yes No."
+   "final": "Are you sure about this?|Yes|No",
+   "choices": [
+    3,
+    7
+   ]
   },
   "C3:28C3": {
    "end": "C3:28D9",
@@ -27415,13 +27439,13 @@
    "end": "C3:2B2C",
    "jp": "xxxxxxxxxxxx",
    "label": false,
-   "final": "This year's tournament champion is"
+   "final": "This year's tournament champion is{01 20}"
   },
   "C3:2B30": {
    "end": "C3:2B3A",
    "jp": "***!x,xx",
    "label": false,
-   "final": "...! Your Majesty, please."
+   "final": "! Your Majesty, please."
   },
   "C3:2B3D": {
    "end": "C3:2B3E",
@@ -28008,24 +28032,6 @@
    "jp": "xxxxxxxxxxxxxxxxxxxxxxxxxxx***",
    "label": false,
    "final": "It seems the rabbit used magic to steal the Time Sand..."
-  },
-  "C3:3484": {
-   "end": "C3:34C5",
-   "subst": [
-    "DEE80E7E"
-   ],
-   "kind": [
-    "name"
-   ],
-   "members": [
-    "C3:3484",
-    "C3:348A",
-    "C3:34A7",
-    "C3:34BB"
-   ],
-   "jp": "{D1}[name1]xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx***",
-   "label": false,
-   "final": "Deep in the forest, [name1] found a cave. Lively voices came from inside..."
   },
   "C3:3485": {
    "end": "C3:34C5",
@@ -30484,7 +30490,7 @@
    "end": "C3:518E",
    "jp": "xxxxxxxxxxxxxxxxxxxxx",
    "label": false,
-   "final": " received the \"Holy Light\" from the War God."
+   "final": "{01 20}received the \"Holy Light\" from the War God."
   },
   "C3:5192": {
    "end": "C3:51AD",
@@ -32083,7 +32089,7 @@
    "end": "C5:0B10",
    "jp": "xxx?",
    "label": true,
-   "final": "Buying it?"
+   "final": "{01 20}Buying it?"
   },
   "C5:0B14": {
    "end": "C5:0B2D",
@@ -32123,7 +32129,7 @@
    "end": "C5:0B3D",
    "jp": "xxx?",
    "label": true,
-   "final": "Buying it?"
+   "final": "{01 20}Buying it?"
   },
   "C5:0B40": {
    "end": "C5:0B5B",
@@ -32163,7 +32169,7 @@
    "end": "C5:0B6B",
    "jp": "xxx?",
    "label": true,
-   "final": "Buying it?"
+   "final": "{01 20}Buying it?"
   },
   "C5:0B6F": {
    "end": "C5:0B88",
@@ -32203,7 +32209,7 @@
    "end": "C5:0B98",
    "jp": "xxx?",
    "label": true,
-   "final": "Buying it?"
+   "final": "{01 20}Buying it?"
   },
   "C5:0B9C": {
    "end": "C5:0BB7",
@@ -32243,7 +32249,7 @@
    "end": "C5:0BC7",
    "jp": "xxx?",
    "label": true,
-   "final": "Buying it?"
+   "final": "{01 20}Buying it?"
   },
   "C5:0BCB": {
    "end": "C5:0BE7",
@@ -32283,7 +32289,7 @@
    "end": "C5:0BF7",
    "jp": "xxx?",
    "label": true,
-   "final": "Buying it?"
+   "final": "{01 20}Buying it?"
   },
   "C5:0BFB": {
    "end": "C5:0C14",
@@ -32323,7 +32329,7 @@
    "end": "C5:0C24",
    "jp": "xxx?",
    "label": true,
-   "final": "Buying it?"
+   "final": "{01 20}Buying it?"
   },
   "C5:0C28": {
    "end": "C5:0C42",
@@ -32363,7 +32369,7 @@
    "end": "C5:0C52",
    "jp": "xxx?",
    "label": true,
-   "final": "Buying it?"
+   "final": "{01 20}Buying it?"
   },
   "C5:0C56": {
    "end": "C5:0C71",
@@ -32403,7 +32409,7 @@
    "end": "C5:0C81",
    "jp": "xxx?",
    "label": true,
-   "final": "Buying it?"
+   "final": "{01 20}Buying it?"
   },
   "C5:0C85": {
    "end": "C5:0C9F",
@@ -32443,7 +32449,7 @@
    "end": "C5:0CAF",
    "jp": "xxx?",
    "label": true,
-   "final": "Buying it?"
+   "final": "{01 20}Buying it?"
   },
   "C5:0CB3": {
    "end": "C5:0CCD",
@@ -32483,7 +32489,7 @@
    "end": "C5:0CDD",
    "jp": "xxx?",
    "label": true,
-   "final": "Buying it?"
+   "final": "{01 20}Buying it?"
   },
   "C5:0CE1": {
    "end": "C5:0CFB",
@@ -32523,7 +32529,7 @@
    "end": "C5:0D0B",
    "jp": "xxx?",
    "label": true,
-   "final": "Buying it?"
+   "final": "{01 20}Buying it?"
   },
   "C5:0D0F": {
    "end": "C5:0D27",
@@ -34987,7 +34993,7 @@
    "end": "C5:280C",
    "jp": "x-x**",
    "label": true,
-   "final": "Hmm..."
+   "final": "{01 20}Hmm..."
   },
   "C5:280D": {
    "end": "C5:2810",
@@ -39393,7 +39399,7 @@
    "end": "C5:5750",
    "jp": "xx",
    "label": true,
-   "final": "Heavenly."
+   "final": "{01 20}Heavenly."
   },
   "C5:5753": {
    "end": "C5:5754",
@@ -39450,7 +39456,7 @@
    "end": "C5:581B",
    "jp": "xx",
    "label": true,
-   "final": "Heavenly."
+   "final": "{01 20}Heavenly."
   },
   "C5:581E": {
    "end": "C5:581F",
@@ -39507,7 +39513,7 @@
    "end": "C5:58E6",
    "jp": "xx",
    "label": true,
-   "final": "Heavenly."
+   "final": "{01 20}Heavenly."
   },
   "C5:58E9": {
    "end": "C5:58EA",
@@ -39524,7 +39530,7 @@
    "end": "C5:5913",
    "jp": "xx",
    "label": true,
-   "final": "Heavenly."
+   "final": "{01 20}Heavenly."
   },
   "C5:592B": {
    "end": "C5:593D",
@@ -48927,7 +48933,8 @@
    "end": "C8:089D",
    "jp": "　　xxxx　　xxxxx",
    "label": false,
-   "final": "{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}Take It On{01 20}{01 20}{01 20}{01 20}{01 20}Stay Quiet"
+   "final": "Take It On|Stay Quiet",
+   "choices": true
   },
   "C8:08AA": {
    "end": "C8:08AC",
@@ -49233,7 +49240,8 @@
    "end": "C8:0C59",
    "jp": "　　　xx　　xxxxx",
    "label": false,
-   "final": "{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}Paint{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}Pass"
+   "final": "Paint|Pass",
+   "choices": true
   },
   "C8:0C66": {
    "end": "C8:0C68",
@@ -55241,13 +55249,14 @@
    "end": "C8:687B",
    "jp": "x　xxx　　",
    "label": true,
-   "final": "{01 20}{01 20}Sign"
+   "final": "Sign",
+   "lead_cells": 2
   },
   "C8:6883": {
    "end": "C8:688B",
    "jp": "xxx　　",
    "label": true,
-   "final": "Star Sign"
+   "final": "Guardian"
   },
   "C8:6893": {
    "end": "C8:689B",
@@ -55308,151 +55317,151 @@
    "end": "C8:6924",
    "jp": "xx*******",
    "label": true,
-   "final": "Stamina:"
+   "final": "Vigor"
   },
   "C8:692B": {
    "end": "C8:6938",
    "jp": "　　xx*******",
    "label": true,
-   "final": "Strength:"
+   "final": "Might"
   },
   "C8:693F": {
    "end": "C8:694C",
    "jp": "　　xx*******",
    "label": true,
-   "final": "Intelligence:"
+   "final": "Intellect"
   },
   "C8:6953": {
    "end": "C8:6960",
    "jp": "　　xx*******",
    "label": true,
-   "final": "Refinement:"
+   "final": "Grace"
   },
   "C8:6967": {
    "end": "C8:6974",
    "jp": "　　xx*******",
    "label": true,
-   "final": "Charm:"
+   "final": "Charm"
   },
   "C8:697B": {
    "end": "C8:6986",
    "jp": "　　xxx******",
    "label": true,
-   "final": "Morality:"
+   "final": "Morality"
   },
   "C8:698D": {
    "end": "C8:699A",
    "jp": "　　xx*******",
    "label": true,
-   "final": "Faith:"
+   "final": "Faith"
   },
   "C8:69A1": {
    "end": "C8:69AE",
    "jp": "　　xx*******",
    "label": true,
-   "final": "Sin:"
+   "final": "Sin"
   },
   "C8:69B5": {
    "end": "C8:69C2",
    "jp": "　　xxx******",
    "label": true,
-   "final": "Sensitivity:"
+   "final": "Sensitivity"
   },
   "C8:69C9": {
    "end": "C8:69D8",
    "jp": "　　xxxx*****",
    "label": true,
-   "final": "Warrior Rep.:"
+   "final": "Warrior"
   },
   "C8:69DF": {
    "end": "C8:69EE",
    "jp": "　　　xxxx****",
    "label": true,
-   "final": "Combat:"
+   "final": "Combat"
   },
   "C8:69F5": {
    "end": "C8:6A03",
    "jp": "　　　xxx*****",
    "label": true,
-   "final": "Attack:"
+   "final": "Attack"
   },
   "C8:6A0A": {
    "end": "C8:6A18",
    "jp": "　　　xxx*****",
    "label": true,
-   "final": "Defense:"
+   "final": "Defense"
   },
   "C8:6A1F": {
    "end": "C8:6A2E",
    "jp": "　　xxxx*****",
    "label": true,
-   "final": "Magic Rep.:"
+   "final": "Magic"
   },
   "C8:6A35": {
    "end": "C8:6A44",
    "jp": "　　　xxxx****",
    "label": true,
-   "final": "Sorcery:"
+   "final": "Sorcery"
   },
   "C8:6A4B": {
    "end": "C8:6A58",
    "jp": "　　　xx******",
    "label": true,
-   "final": "Mana:"
+   "final": "Mana"
   },
   "C8:6A5F": {
    "end": "C8:6A6D",
    "jp": "　　　xxx*****",
    "label": true,
-   "final": "Magic Def.:"
+   "final": "Magic Def."
   },
   "C8:6A74": {
    "end": "C8:6A83",
    "jp": "　　xxxx*****",
    "label": true,
-   "final": "Social Rep.:"
+   "final": "Social"
   },
   "C8:6A8A": {
    "end": "C8:6A99",
    "jp": "　　　xxxx****",
    "label": true,
-   "final": "Etiquette:"
+   "final": "Etiquette"
   },
   "C8:6AA0": {
    "end": "C8:6AAD",
    "jp": "　　　xx******",
    "label": true,
-   "final": "Art:"
+   "final": "Art"
   },
   "C8:6AB4": {
    "end": "C8:6AC1",
    "jp": "　　　xx******",
    "label": true,
-   "final": "Speech:"
+   "final": "Speech"
   },
   "C8:6AC8": {
    "end": "C8:6AD7",
    "jp": "　　xxxx*****",
    "label": true,
-   "final": "Domestic Rep.:"
+   "final": "Domestic"
   },
   "C8:6ADE": {
    "end": "C8:6AEB",
    "jp": "　　　xx******",
    "label": true,
-   "final": "Cooking:"
+   "final": "Cooking"
   },
   "C8:6AF2": {
    "end": "C8:6B01",
    "jp": "　　　xxxx****",
    "label": true,
-   "final": "Cleaning:"
+   "final": "Cleaning"
   },
   "C8:6B08": {
    "end": "C8:6B15",
    "jp": "　　　xxx*****",
    "label": false,
-   "final": "Temperance:"
+   "final": "Temperance"
   },
   "C8:6B1C": {
    "end": "C8:6B1E",
@@ -55469,67 +55478,78 @@
    "end": "C8:6B58",
    "jp": "xxxx",
    "label": true,
-   "final": "Science"
+   "final": "Science",
+   "value": true
   },
   "C8:6B5C": {
    "end": "C8:6B62",
    "jp": "　　xx",
    "label": true,
-   "final": "Languages"
+   "final": "Languages",
+   "value": true
   },
   "C8:6B66": {
    "end": "C8:6B6C",
    "jp": "　　xx",
    "label": true,
-   "final": "Theology"
+   "final": "Theology",
+   "value": true
   },
   "C8:6B70": {
    "end": "C8:6B76",
    "jp": "　　xx",
    "label": true,
-   "final": "Tactics"
+   "final": "Tactics",
+   "value": true
   },
   "C8:6B7A": {
    "end": "C8:6B7F",
    "jp": "　　xx",
    "label": true,
-   "final": "Swordplay"
+   "final": "Swordplay",
+   "value": true
   },
   "C8:6B83": {
    "end": "C8:6B8A",
    "jp": "　xxx",
    "label": true,
-   "final": "Martial Arts"
+   "final": "Martial Arts",
+   "value": true
   },
   "C8:6B8E": {
    "end": "C8:6B94",
    "jp": "　　xx",
    "label": true,
-   "final": "Magic"
+   "final": "Magic",
+   "value": true
   },
   "C8:6B98": {
    "end": "C8:6B9E",
    "jp": "　　xx",
    "label": true,
-   "final": "Etiquette"
+   "final": "Etiquette",
+   "value": true
   },
   "C8:6BA2": {
    "end": "C8:6BA8",
    "jp": "　　xx",
    "label": true,
-   "final": "Painting"
+   "final": "Painting",
+   "value": true
   },
   "C8:6BAC": {
    "end": "C8:6BB2",
    "jp": "　　xx",
    "label": true,
-   "final": "Dance"
+   "final": "Dance",
+   "value": true
   },
   "C8:6BB6": {
    "end": "C8:6BBE",
    "jp": "xxxx",
    "label": true,
-   "final": "Quest"
+   "final": "Quest",
+   "value": true
   },
   "C8:6BCE": {
    "end": "C8:6BD8",
@@ -55541,103 +55561,115 @@
    "end": "C8:6C00",
    "jp": "xxxxx",
    "label": true,
-   "final": "Chores"
+   "final": "Chores",
+   "value": true
   },
   "C8:6C04": {
    "end": "C8:6C08",
    "jp": "xx",
    "label": true,
-   "final": "Church"
+   "final": "Church",
+   "value": true
   },
   "C8:6C0C": {
    "end": "C8:6C13",
    "jp": "xxxx",
    "label": true,
-   "final": "Tailor"
+   "final": "Tailor",
+   "value": true
   },
   "C8:6C17": {
    "end": "C8:6C1B",
    "jp": "xx",
    "label": true,
-   "final": "Farm"
+   "final": "Farm",
+   "value": true
   },
   "C8:6C1F": {
    "end": "C8:6C25",
    "jp": "xxx",
    "label": true,
-   "final": "Diner"
+   "final": "Diner",
+   "value": true
   },
   "C8:6C29": {
    "end": "C8:6C2E",
    "jp": "xxx",
    "label": true,
-   "final": "Hairdresser"
+   "final": "Hairdresser",
+   "value": true
   },
   "C8:6C32": {
    "end": "C8:6C38",
    "jp": "xxx",
    "label": true,
-   "final": "Smithy"
+   "final": "Smithy",
+   "value": true
   },
   "C8:6C3C": {
    "end": "C8:6C40",
    "jp": "xx",
    "label": true,
-   "final": "Gravekeeper"
+   "final": "Gravekeeper",
+   "value": true
   },
   "C8:6C44": {
    "end": "C8:6C4A",
    "jp": "xxx",
    "label": true,
-   "final": "Dancer"
+   "final": "Dancer",
+   "value": true
   },
   "C8:6C4E": {
    "end": "C8:6C56",
    "jp": "xxxx",
    "label": true,
-   "final": "Tutor"
+   "final": "Tutor",
+   "value": true
   },
   "C8:6C5B": {
    "end": "C8:6C60",
    "jp": "xxx",
    "label": true,
-   "final": "Gladiator"
+   "final": "Gladiator",
+   "value": true
   },
   "C8:6C64": {
    "end": "C8:6C6D",
    "jp": "xxxxx",
    "label": true,
-   "final": "Grand Salon"
+   "final": "Grand Salon",
+   "value": true
   },
   "C8:6C71": {
    "end": "C8:6C7D",
    "jp": "xxxx-xxx*",
    "label": true,
-   "final": "Monsters slain:"
+   "final": "Monsters slain"
   },
   "C8:6C84": {
    "end": "C8:6C91",
    "jp": "　　xx*******",
    "label": true,
-   "final": "Motherhood:"
+   "final": "Motherhood"
   },
   "C8:6C98": {
    "end": "C8:6CA6",
    "jp": "　　xxxxx****",
    "label": false,
-   "final": "Bond with Father:"
+   "final": "Bond with Father"
   },
   "C8:6CAD": {
    "end": "C8:6CBC",
    "jp": "　　xxxxxx***",
    "label": false,
-   "final": "Bond with Raphael:"
+   "final": "Bond with Raphael"
   },
   "C8:6CC3": {
    "end": "C8:6CD2",
    "jp": "　　xxxxxx***",
    "label": false,
-   "final": "Bond with Prince:"
+   "final": "Bond with Prince"
   },
   "C8:6CD9": {
    "end": "C8:6CE6",

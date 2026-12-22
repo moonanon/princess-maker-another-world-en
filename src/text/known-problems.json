@@ -16,7 +16,6 @@
  "style C3:1C93": "\"...!\" (older line, not yet reworded)",
  "style C3:1CE3": "more than three dots (older line, not yet reworded)",
  "style C3:2216": "more than three dots (older line, not yet reworded)",
- "style C3:2B30": "\"...!\" (older line, not yet reworded)",
  "style C3:2FA9": "tilde or asterisk (older line, not yet reworded)",
  "style C3:2FC3": "tilde or asterisk (older line, not yet reworded)",
  "style C3:2FE2": "tilde or asterisk (older line, not yet reworded)",
@@ -37,5 +36,6 @@
  "style C8:2F2C": "\"...!\" (older line, not yet reworded)",
  "style C8:3211": "\"...!\" (older line, not yet reworded)",
  "style C8:3799": "leading \"...\" before \"!\" (older line, not yet reworded)",
- "style C8:3876": "more than three dots (older line, not yet reworded)"
+ "style C8:3876": "more than three dots (older line, not yet reworded)",
+ "join C1:58EB": "deliberate: a line spoken backwards"
 }

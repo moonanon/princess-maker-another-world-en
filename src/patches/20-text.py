@@ -25,6 +25,7 @@ import _layout
 from en_text import TextError, condense, encode, layout, normalize, parse_addr, tokens, widths
 from _layout import REPO, TextAllocator, put, snes_to_rom
 import layout as text_layout
+import joins
 import script_vm
 
 DF, WAIT_FOR_ANIMATION, NEWLINE, WAIT_FRAMES = 0xDF, 0xE1, 0xDB, 0xE0
@@ -56,6 +57,48 @@ NOT_TEXT = {'C7:6D8D', 'C7:6D8F'}
 MARKER = re.compile(r'\[(?:name|num)(\d+)\]')
 PUNCT_ONLY = re.compile(r'[*\u2026\-,.!?\u00a1\u00bf\u3000 ]+')  # on the mask (export_script.py): the Japanese punctuation as placeholders
 LEADING = re.compile(r'^(?:\{D([0-2])\})+')
+
+
+ITEM_NAMES = 'C7:041A['  # the item name table
+STATS_PAGE = (0xC86833, 0xC86CE6)  # the ending's stats page: 16 px cells, 14 a row, each label padded so the numbers line up
+STATS_CELL = 16
+STATS_DOT = 0x85  # the Japanese font's centred dot
+
+
+def stats_row(text: str, entry: dict) -> bytes:
+    """A label of the stats page, as many cells wide as the Japanese: its leading blanks, the English, then the same
+    fillers (dots or blanks) up to the number. A lesson or job name (`value`) has no number after it and is not padded."""
+    jp = re.sub(r'\{[^}]*\}', '', entry['jp'])
+    if entry.get('value'):
+        return encode(normalize(text))
+    lead = entry.get('lead_cells', len(jp) - len(jp.lstrip('\u3000')))
+    px = sum(widths().get(v, 0) for k, v in tokens(normalize(text)) if k == 'ch')
+    cells = -(-px // STATS_CELL)
+    left = len(jp) - lead - cells
+    if left < 0:
+        raise TextError(f'{text!r} is {px} px, the stats page has {(len(jp) - lead) * STATS_CELL}')
+    fill = bytes([STATS_DOT if '*' in jp else FULL_SPACE])
+    return bytes([FULL_SPACE]) * lead + encode(normalize(text)) + text_layout.blank(cells * STATS_CELL - px) + fill * left
+
+
+def choice_row(text: str, entry: dict) -> bytes:
+    """A side-by-side menu ("Yes|No"): each word starts in the cell where the Japanese one does, just past its cursor.
+    `choices`: true, or the cells, when the question is in the same run (it goes on the line above)."""
+    jp = re.sub(r'\{[^}]*\}', '', entry['jp'])
+    words = text.split('|')
+    if entry['choices'] is True:
+        cells, out = [m.start() for m in re.finditer(r'[^\u3000]+', jp)], b''
+    else:
+        cells, out = entry['choices'], encode(normalize(words.pop(0))) + bytes([NEWLINE])
+    if len(cells) != len(words):
+        raise TextError(f'{len(words)} choices, the Japanese has {len(cells)}')
+    pen = 0
+    for i, (cell, word) in enumerate(zip(cells, words)):
+        out += text_layout.blank(cell * CHAR_PX - pen) + encode(normalize(word))
+        pen = cell * CHAR_PX + sum(widths().get(v, 0) for k, v in tokens(normalize(word)) if k == 'ch')
+        if i + 1 < len(cells) and pen > (cells[i + 1] - 1) * CHAR_PX - 2:
+            raise TextError(f'{word!r} runs under the next cursor')
+    return out
 
 
 def check_problems(problems: dict[str, str]) -> None:
@@ -431,6 +474,7 @@ def apply(rom: bytearray) -> None:
     targets = script_vm.jump_targets(walked)
     blanked, merged_into = blank_and_merge_short(rom, merged, in_sentence, targets)
     dead: list[list[int]] = []  # [next free, end) bytes of a run behind its own DF: no jump lands there any more
+    heads: dict[int, str] = {}  # ROM offset of each DF written -> entry key: two closer than 4 bytes break the first
     relocate: list[tuple[str, int, bytes]] = []  # (key, start, body): a head too short for its DF, placed in `dead`
     window_of = text_layout.window_map(walked, rom, snes_to_rom)
     indented = 0
@@ -513,6 +557,8 @@ def apply(rom: bytearray) -> None:
             if entry.get('rows'):
                 words = encode_rows(text, entry['rows'], entry.get('tail', 0), entry.get('center', False),
                                     entry.get('total_rows', 0))
+            elif entry.get('choices'):
+                words = b''  # choice_row, below
             else:
                 words = encode_sentence(text, entry['subst']) if entry.get('subst') else encode(condense(normalize(text)) if condensed_label(key, entry, text) else normalize(text))
             jp_raw = entry.get('jp', '')
@@ -524,6 +570,8 @@ def apply(rom: bytearray) -> None:
                 # overshoot by up to 4, and the overshoot shifts the next row right. The 7-cell item lists (list_cells)
                 # wrap at exactly their width: one pixel more carries into the next row and indents it (measured in Mesen)
                 list_pad = text_layout.blank(max(cells, list_cells(entry)) * CHAR_PX + (0 if list_cells(entry) else 1) - px)
+                if entry['table'].startswith(ITEM_NAMES):  # drawn in lists of two widths: measured by the native
+                    list_pad = bytes([0xDD]) + _layout.ROW_FILL_CODE.to_bytes(3, 'little')
                 words += list_pad
             lead = entry.get('_prefix', b'') + leading_codes(entry.get('jp', ''), entry.get('tight', False))
             if 'pad_px' in entry:  # the first item of a menu the walk can't trace to its E5: the pad the traced items get
@@ -586,6 +634,10 @@ def apply(rom: bytearray) -> None:
                     skipped[f'draft does not fit its window ({why})'] += 1
                     problems[key] = f'left Japanese, {why}: {text[:40]!r} is {short} px in a {win.limit_px} px window'
                     continue
+            if entry.get('choices'):
+                body = entry.get('_prefix', b'') + bytes(0xD0 + int(d) for d in re.findall(r'\{D([0-2])\}', entry['jp'])) + choice_row(text, entry)
+            if STATS_PAGE[0] <= start <= STATS_PAGE[1]:
+                body = stats_row(text, entry)
             if waits_for_animation(rom, resume):
                 body = bytes([0xDD]) + _layout.NATIVE_CLEAR_WAIT.to_bytes(3, 'little') + body
                 waits += 1
@@ -616,6 +668,10 @@ def apply(rom: bytearray) -> None:
         put(rom, at, body)
         gates.update({at + o: k for o, k in gate_at.items()})
         off = snes_to_rom(start)
+        for o in range(off - 3, off + 4):
+            if o in heads:
+                problems[f'overlap {key}'] = f'its DF and the one of {heads[o]} overwrite each other: the script would jump to a random address'
+        heads[off] = key
         rom[off:off + 4] = bytes([DF]) + at.to_bytes(3, 'little')
         done += 1
         if not entry.get('table') and 'resume' not in entry and not entry.get('subst') and not gate:
@@ -651,4 +707,6 @@ def apply(rom: bytearray) -> None:
     (REPO / 'build' / 'fit-gates.json').write_text(json.dumps(
         {'fit_no': f'{_layout.FIT_NO:06X}', 'gates': {f'{a:06X}': k for a, k in sorted(gates.items())}}))
     check_unchecked(unchecked)
+    for key, line in joins.faults(bytes(rom), merged).items():
+        problems[f'join {key}'] = f'two pieces of text meet with no space: {line[:80]!r}'
     check_problems(problems)

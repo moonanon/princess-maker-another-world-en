@@ -43,6 +43,7 @@ tools/text/*
 !tools/text/dump_script.py
 !tools/text/en_text.py
 !tools/text/jp_font.py
+!tools/text/joins.py
 !tools/text/layout.py
 !tools/text/script_vm.py
 !tools/text/window_runs.json

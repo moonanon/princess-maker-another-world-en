@@ -45,6 +45,8 @@ QUESTING_CODE = 0xDB1800  # src/gamefix/questing/20-people.py: code + its messag
 BUGFIX_CODE = 0xDB1E00  # src/gamefix/bugfix/*.py: code and script bits
 BIRTHDAY_NEWS_CODE = 0xDB7E00  # src/gamefix/questing/40-birthday-news.py (the optional hair patch uses $DB:8000 and up)
 ORDINAL_NATIVE = 0xDB7F00  # 21-ordinal.py: a `DD` native + <addr24>: prints the number there and its ordinal suffix (1st, 22nd)
+ROW_FILL_CODE = 0xDB7D80  # 17-natives.py: a `DD` native, fills an item list's row with blanks to its end
+ROW_PAD_CODE = 0xDB7D00  # 17-natives.py: fills the rest of a row of the ending's stats page
 WIDTHS = 0xDB0800  # one byte per glyph from U+0020: advance in pixels
 FONT = 0xDB1000  # 16 bytes per glyph from U+0020: rows 0-15, 1bpp, bit 7 = leftmost pixel
 TEXT_FIRST_BANK, TEXT_LAST_BANK = 0xE0, 0xFF  # English script reached by DF detours: the expansion
