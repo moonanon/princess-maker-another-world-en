@@ -15102,7 +15102,7 @@
    "end": "C2:0172",
    "jp": "xxxx,xxxxxxxxxx",
    "label": false,
-   "final": "So, who have you come to see,"
+   "final": "By the way, who are you here to see?"
   },
   "C2:0181": {
    "end": "C2:0188",
@@ -24632,7 +24632,7 @@
    "end": "C3:02EA",
    "jp": "*xxxxx",
    "label": false,
-   "final": "...hello."
+   "final": "{01 20}hello."
   },
   "C3:02EE": {
    "end": "C3:02F5",
