@@ -313,7 +313,10 @@ def blank_and_merge_short(rom: bytearray, merged: dict, in_sentence: set, target
         except TextError:
             continue
         ne['_start'] = key
-        ne['_prefix'] = leading_codes(entry.get('jp', '')) + words + bytes(rom[snes_to_rom(end):snes_to_rom(at)])
+        codes = bytes(rom[snes_to_rom(end):snes_to_rom(at)])
+        if mid_sentence(entry, ne):  # "Mmm," + "what a smell...": the line break between them becomes a space
+            codes = codes.replace(bytes([NEWLINE]), b'' if words.endswith(bytes([0x01, 0x20])) else bytes([0x01, 0x20]))
+        ne['_prefix'] = leading_codes(entry.get('jp', '')) + words + codes
         into.add(key)
     return blanked, into
 
@@ -375,15 +378,38 @@ def english_sentence(entry: dict) -> bool:
             and not entry.get('blank') and not (len(re.sub(r'\{[^}]*\}', '', jp)) <= LABEL_CHARS and is_label(entry)))
 
 
-def joins_next(rom: bytearray, merged: dict, key: str, entry: dict, resume: int) -> bool:
-    """Whether the Japanese line break (DB) at `resume` only separates this English sentence from the next one in the
-    same box: the next run starts right after it and is English prose too."""
-    if 'resume' in entry or rom[snes_to_rom(resume)] != NEWLINE or not english_sentence(entry):
+def mid_sentence(entry: dict, nxt: dict) -> bool:
+    """Whether the English of `entry` runs on into `nxt`, whatever their length (a short run counts as a label): the
+    next piece starts in lower case, this one ends in a comma, or `continues` says so (a next piece that starts with a
+    capital: "the blessing of" + "Venus")."""
+    if any(e.get(f) for e in (entry, nxt) for f in ('table', 'rows', 'blank', 'choices')):
         return False
-    text = next((entry[f] for f in _layout.TEXT_FIELDS if entry.get(f)), '')
-    if not re.search(r'[.!?…,]["\')]?\s*$', text):
-        return False  # a heading ("Monthly Schedule (First Part)") keeps its own line
+    text, after = (next((e[f] for f in _layout.TEXT_FIELDS if e.get(f)), '') for e in (entry, nxt))
+    if not text or not re.search('[A-Za-z]', after):
+        return False
+    return bool(entry.get('continues') or re.match(r'(?:\{01 20\})?[ "\'(]*[a-z]', after) or text.endswith(','))
+
+
+def after_pause(rom: bytearray, merged: dict, entry: dict, at: int) -> bool:
+    """Whether a timed pause (E0) at `at`, just past a line break, comes before the rest of this sentence ("Mmm," +
+    pause + "what a smell..."): the break goes, the pause stays, and the next run's soft space parts the words."""
+    if rom[snes_to_rom(at)] != WAIT_FRAMES:
+        return False
+    nxt = merged.get(f'{at + 3 >> 16:02X}:{at + 3 & 0xFFFF:04X}')
+    return bool(nxt) and english_sentence(nxt) and mid_sentence(entry, nxt)
+
+
+def joins_next(rom: bytearray, merged: dict, key: str, entry: dict, resume: int) -> bool:
+    """Whether the Japanese line break (DB) at `resume` only separates this English from the next in the same box: the
+    next run starts right after it and goes on with the sentence, or both are English prose."""
+    if 'resume' in entry or rom[snes_to_rom(resume)] != NEWLINE:
+        return False
     nxt = merged.get(f'{resume + 1 >> 16:02X}:{resume + 1 & 0xFFFF:04X}')
+    if nxt and mid_sentence(entry, nxt):
+        return True
+    text = next((entry[f] for f in _layout.TEXT_FIELDS if entry.get(f)), '')
+    if not english_sentence(entry) or not re.search(r'[.!?…,]["\')]?\s*$', text):
+        return False  # a heading ("Monthly Schedule (First Part)") keeps its own line
     if nxt and (nxt.get('jp', '').startswith('\u3000') or str(nxt.get('final', '')).startswith('{01 20}')):
         return False  # a row of menu items (yes / no, C0:2EE2) keeps its own line
     return bool(nxt) and english_sentence(nxt) and not re.match(r'\{D[0-2]\}', nxt.get('jp', ''))
@@ -646,9 +672,21 @@ def apply(rom: bytearray) -> None:
             problems[key] = f'font or box rejected the English: {e}'
             continue
         if not tail and joins_next(rom, merged, key, entry, resume):
-            body += bytes([0x01, 0x20])  # the Japanese line break before the next English sentence: a space, so
+            if not body.endswith(bytes([0x01, 0x20])):
+                body += bytes([0x01, 0x20])  # the Japanese line break before the next English sentence: a space, so
             resume += 1                  # the VWF wraps the two as one paragraph (no lone word at a line's end)
             joined += 1
+        elif not tail and 'resume' not in entry and rom[snes_to_rom(resume)] == NEWLINE and after_pause(rom, merged, entry, resume + 1):
+            resume += 1
+            joined += 1
+        elif tail[-1:] == bytes([NEWLINE]):  # a short run ("Hmm,") that took the line break into its span
+            nxt = merged.get(f'{resume >> 16:02X}:{resume & 0xFFFF:04X}')
+            if nxt and mid_sentence(entry, nxt):
+                tail = tail[:-1] + (b'' if body.endswith(bytes([0x01, 0x20])) and len(tail) == 1 else bytes([0x01, 0x20]))
+                joined += 1
+            elif after_pause(rom, merged, entry, resume):
+                tail = tail[:-1]
+                joined += 1
         body += tail + bytes([DF]) + resume.to_bytes(3, 'little')
         gate_at: dict[int, str] = {}
         if gate:

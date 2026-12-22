@@ -608,7 +608,8 @@
    "end": "84:8C2F",
    "jp": "xxxxxxxxxxx",
    "label": false,
-   "final": "{01 20}isn't ready to be chancellor yet, so"
+   "final": "{01 20}isn't ready to be chancellor yet, so",
+   "continues": true
   },
   "84:8C30": {
    "end": "84:8C42",
@@ -4138,7 +4139,8 @@
    "end": "C0:1124",
    "jp": "{D1}xxxxxxxxxxxxx",
    "label": false,
-   "final": "Not just magic power: my spell skill and"
+   "final": "Not just magic power: my spell skill and",
+   "continues": true
   },
   "C0:1125": {
    "end": "C0:1142",
@@ -10900,7 +10902,8 @@
    "end": "C1:25FA",
    "jp": "{D1}x,xxxxxxxx　xx",
    "label": false,
-   "final": "Th-that's very kind, but"
+   "final": "Th-that's very kind, but",
+   "continues": true
   },
   "C1:25FB": {
    "end": "C1:2624",
@@ -13095,7 +13098,8 @@
    "end": "C1:4635",
    "jp": "xxxxxxxxx-xxx",
    "label": false,
-   "final": "I grant you the blessing of"
+   "final": "I grant you the blessing of",
+   "continues": true
   },
   "C1:4636": {
    "end": "C1:4643",
@@ -14740,7 +14744,8 @@
    "end": "C1:5E6B",
    "jp": "xxxxxxxxxxx",
    "label": false,
-   "final": "Please tell the young lady"
+   "final": "Please tell the young lady",
+   "continues": true
   },
   "C1:5E6C": {
    "end": "C1:5E7F",
@@ -24981,7 +24986,8 @@
    "end": "C3:0860",
    "jp": "***xxxxxxxx",
    "label": false,
-   "final": "...sometimes you must"
+   "final": "...sometimes you must",
+   "continues": true
   },
   "C3:0861": {
    "end": "C3:086C",
@@ -25532,13 +25538,13 @@
    "end": "C3:0EBF",
    "jp": "xxxxxxxxxxxx",
    "label": false,
-   "final": "Challenging me? A hundred years"
+   "final": "Challenge me? You're a hundred years"
   },
   "C3:0EC0": {
    "end": "C3:0EC6",
    "jp": "xxx!!",
    "label": true,
-   "final": "Too soon!!"
+   "final": "too soon!!"
   },
   "C3:0EC9": {
    "end": "C3:0ED1",
@@ -25556,7 +25562,7 @@
    "end": "C3:0EED",
    "jp": "xxxxxxxxx!!",
    "label": false,
-   "final": "The hard way!!"
+   "final": "the hard way!!"
   },
   "C3:0EF0": {
    "end": "C3:0EFD",
@@ -25598,7 +25604,7 @@
    "end": "C3:0F46",
    "jp": "xxxx!!",
    "label": false,
-   "final": "Foolish humans!!"
+   "final": "foolish humans!!"
   },
   "C3:0F49": {
    "end": "C3:0F56",
@@ -25761,7 +25767,8 @@
    "end": "C3:1115",
    "jp": "xx,xxxxxxxxxxx",
    "label": false,
-   "final": "But I made some money, so"
+   "final": "But I made some money, so",
+   "continues": true
   },
   "C3:1116": {
    "end": "C3:1119",
@@ -28239,19 +28246,21 @@
    "end": "C3:3737",
    "jp": "xxxxxxxxxxxxx?",
    "label": false,
-   "final": "Which ability will you have raised?"
+   "final": "Raise which ability?"
   },
   "C3:3738": {
    "end": "C3:374B",
    "jp": "　xx　　　xx　　　xx",
    "label": true,
-   "final": "{01 20}{01 20}{01 20}Stamina{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}Intel.{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}Charm"
+   "final": "Vigor|Intellect|Charm",
+   "choices": true
   },
   "C3:374C": {
    "end": "C3:375F",
    "jp": "　xx　　　xx　　　xx",
    "label": true,
-   "final": "{01 20}{01 20}{01 20}Might{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}Grace{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}{01 20}Refuse"
+   "final": "Might|Grace|None",
+   "choices": true
   },
   "C3:377F": {
    "end": "C3:3786",
@@ -29119,7 +29128,8 @@
    "end": "C3:412A",
    "jp": "xxxxxxxxxxxxxx",
    "label": false,
-   "final": "Others call me the Wind Faery"
+   "final": "Others call me the Wind Faery",
+   "continues": true
   },
   "C3:412B": {
    "end": "C3:412E",
@@ -30904,7 +30914,7 @@
    "end": "C3:585B",
    "jp": "xxxxx***x-x",
    "label": false,
-   "final": "My opponent is... um..."
+   "final": "My opponent is... um"
   },
   "C3:585E": {
    "end": "C3:585F",
@@ -30922,7 +30932,7 @@
    "end": "C3:5867",
    "jp": "*",
    "label": true,
-   "final": "."
+   "final": ".{01 20}"
   },
   "C3:586E": {
    "end": "C3:5870",
@@ -30934,7 +30944,7 @@
    "end": "C3:5898",
    "jp": "xxxxx***x-xxxxxxx***xxxx-x",
    "label": false,
-   "final": "The semifinal is next... and my opponent is... um..."
+   "final": "The semifinal is next... and my opponent is... um"
   },
   "C3:589B": {
    "end": "C3:589C",
@@ -30952,7 +30962,7 @@
    "end": "C3:58A4",
    "jp": "*",
    "label": true,
-   "final": "."
+   "final": ".{01 20}"
   },
   "C3:58AB": {
    "end": "C3:58AE",
@@ -35202,7 +35212,8 @@
    "end": "C5:2A86",
    "jp": "xxxxx",
    "label": true,
-   "final": "That means"
+   "final": "That means",
+   "continues": true
   },
   "C5:2A87": {
    "end": "C5:2A9B",
@@ -49287,7 +49298,7 @@
    ],
    "jp": "xxx[num1]xxxxxx,xx",
    "label": false,
-   "final": "The score is [num1] points. And the title... let's say"
+   "final": "The score is [num1] points. And the title... let's say{01 20}"
   },
   "C8:0CDA": {
    "end": "C8:0CDC",
@@ -61238,7 +61249,7 @@
    ],
    "jp": "[name1]x",
    "label": false,
-   "final": "[name1]'s"
+   "final": "[name1]'s{01 20}"
   },
   "C3:385D": {
    "end": "C3:388B",
@@ -63902,7 +63913,8 @@
    "end": "C6:193F",
    "jp": "xxxx,xxxxxxxx",
    "label": false,
-   "final": "Well then, I suppose I'll ask the devil"
+   "final": "Well then, I suppose I'll ask the devil",
+   "continues": true
   },
   "C6:1940": {
    "end": "C6:195C",
@@ -72945,7 +72957,8 @@
     "C8:45CD"
    ],
    "jp": "[name1]xxxxxxxxxxxxx***xxxxxxxxxxxxxxxxxxxxx",
-   "label": false
+   "label": false,
+   "final": "[name1] has become a sinful woman... It is all your own doing."
   },
   "C8:45DE": {
    "end": "C8:460F",
@@ -72977,7 +72990,8 @@
     "C8:462E"
    ],
    "jp": "[name1]xxxxxxxxxxxxx***xxxxxxxxxxxxxxxxxxxxx***",
-   "label": false
+   "label": false,
+   "final": "[name1] has become a sinful woman... It's all your own doing..."
   },
   "C8:4643": {
    "end": "C8:4673",
@@ -72993,7 +73007,8 @@
     "C8:465F"
    ],
    "jp": "[name1]xxxxxxxxxxxxxxx***xxxxxxxxxxxxxxxxxxxxxxxxx***",
-   "label": false
+   "label": false,
+   "final": "[name1] has become a sinful woman... It is all your own doing..."
   },
   "C8:4691": {
    "end": "C8:469D",
