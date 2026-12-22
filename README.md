@@ -123,6 +123,8 @@ The hair patch, before and after:
 - **The young dragon's proposal**: when the young dragon and his grandfather come to ask for her hand and you answer
   **Allow It**, he now comes back for her at the end, as he promises. In the original nothing ever recorded your answer,
   so his marriage ending could never happen. Answering **Refuse** works as before.
+- **The third coming-of-age letter**: she now names the skill of her own job. In the original this
+  letter always said "church service", whatever the job.
 
 ### Quest rework and birthdays (`-questing-overhaul-and-birthdays` only)
 

@@ -58711,7 +58711,7 @@
    "end": "C8:23C6",
    "jp": "xxx",
    "label": true,
-   "final": "hammering iron"
+   "final": "ironwork"
   },
   "C8:23C6": {
    "table": "C8:2385[6]",
@@ -58732,7 +58732,7 @@
    "end": "C8:23DF",
    "jp": "xxxxxx",
    "label": false,
-   "final": "babysitting brats"
+   "final": "brat-minding"
   },
   "C8:23DF": {
    "table": "C8:2385[9]",
@@ -58746,7 +58746,7 @@
    "end": "C8:23EB",
    "jp": "xxxx",
    "label": true,
-   "final": "waiting on customers"
+   "final": "customer service"
   },
   "C0:3045": {
    "end": "C0:3057",
