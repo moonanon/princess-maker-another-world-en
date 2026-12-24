@@ -3605,7 +3605,7 @@
    "end": "C0:0319",
    "jp": "{D1}xxx　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
    "label": false,
-   "final": "Miss, October is the Harvest Festival, when the whole kingdom gives thanks and prays for a rich harvest..."
+   "final": "Miss, October is the Harvest Festival, when the whole kingdom gives thanks and prays for a rich harvest,"
   },
   "C0:031B": {
    "end": "C0:032E",
@@ -7361,7 +7361,7 @@
    "end": "C0:4FD9",
    "jp": "xxxxx***",
    "label": false,
-   "final": "Could it be..."
+   "final": "Could it be,"
   },
   "C0:4FDA": {
    "end": "C0:4FE3",
@@ -7415,7 +7415,7 @@
    "end": "C0:5093",
    "jp": "x,xx***",
    "label": false,
-   "final": "B-but..."
+   "final": "B-but,"
   },
   "C0:5094": {
    "end": "C0:50A5",
@@ -8160,7 +8160,7 @@
    "end": "C1:0096",
    "jp": "xx-x",
    "label": true,
-   "final": "Um..."
+   "final": "Um,"
   },
   "C1:0099": {
    "end": "C1:00A2",
@@ -10963,7 +10963,7 @@
    "end": "C1:26D0",
    "jp": "xxxxxxxx***",
    "label": false,
-   "final": "flattered, but..."
+   "final": "flattered, but"
   },
   "C1:26D2": {
    "end": "C1:26E4",
@@ -11311,7 +11311,7 @@
    "end": "C1:2CBF",
    "jp": "xxxxxxxxxxxxxxxxxx***",
    "label": false,
-   "final": "I still have so much to learn..."
+   "final": "I still have so much to learn,"
   },
   "C1:2CC1": {
    "end": "C1:2CD8",
@@ -12499,7 +12499,7 @@
    "end": "C1:3C13",
    "jp": "xxxxxxxxx***",
    "label": false,
-   "final": "so I wondered what you'd be like..."
+   "final": "so I wondered what you'd be like,"
   },
   "C1:3C14": {
    "end": "C1:3C27",
@@ -14566,7 +14566,7 @@
    "end": "C1:5BB1",
    "jp": "xx,xxxxxxxxxx",
    "label": false,
-   "final": "But that off-key singing..."
+   "final": "But that off-key singing,"
   },
   "C1:5BB2": {
    "end": "C1:5BC0",
@@ -24632,7 +24632,7 @@
    "end": "C3:02EA",
    "jp": "*xxxxx",
    "label": false,
-   "final": "{01 20}hello."
+   "final": "{01 20}Hello."
   },
   "C3:02EE": {
    "end": "C3:02F5",
@@ -25053,7 +25053,7 @@
    "end": "C3:0960",
    "jp": "xxxxxxxx***",
    "label": false,
-   "final": "Take this for now..."
+   "final": "Take this for now,"
   },
   "C3:0961": {
    "end": "C3:0977",
@@ -25328,7 +25328,7 @@
    "end": "C3:0CC3",
    "jp": "xxxxxxxxx***",
    "label": false,
-   "final": "Saying things like that..."
+   "final": "Saying things like that,"
   },
   "C3:0CC4": {
    "end": "C3:0CD3",
@@ -25472,7 +25472,7 @@
    "end": "C3:0E15",
    "jp": "x,xxxxx***",
    "label": false,
-   "final": "I'll give you money..."
+   "final": "I'll give you money,"
   },
   "C3:0E16": {
    "end": "C3:0E28",
@@ -25502,7 +25502,7 @@
    "end": "C3:0E5A",
    "jp": "xxxxx***xxxxx",
    "label": false,
-   "final": "Heh heh heh... Today's sky..."
+   "final": "Heh heh heh... Today's sky,"
   },
   "C3:0E5B": {
    "end": "C3:0E69",
@@ -30576,7 +30576,7 @@
    "end": "C3:52AC",
    "jp": "xxxxxxxx***",
    "label": false,
-   "final": "Could this be..."
+   "final": "Could this be"
   },
   "C3:52AD": {
    "end": "C3:52C1",
@@ -41554,7 +41554,7 @@
    "end": "C5:7117",
    "jp": "{D2}{D1}xxxxxxxxxx***",
    "label": false,
-   "final": "And closing the show is..."
+   "final": "And closing the show,"
   },
   "C5:7131": {
    "end": "C5:713E",
@@ -41959,7 +41959,7 @@
    "end": "C7:17AA",
    "jp": "xx-,xxx",
    "label": false,
-   "final": "Well, Miss..."
+   "final": "Well, Miss,"
   },
   "C7:17AB": {
    "end": "C7:17B9",
@@ -42290,7 +42290,7 @@
    "end": "C7:1B25",
    "jp": "xx**",
    "label": true,
-   "final": "My..."
+   "final": "My,"
   },
   "C7:1B26": {
    "end": "C7:1B3A",
@@ -50906,7 +50906,7 @@
    "end": "C8:2E3B",
    "jp": "xxxxxxxxx***xx,xxxxxxx***",
    "label": false,
-   "final": "who I love... The one I love, the one I love is..."
+   "final": "who I love... The one I love, the one I love is"
   },
   "C8:2E3F": {
    "end": "C8:2E49",
@@ -51549,7 +51549,7 @@
    "end": "C8:3621",
    "jp": "x,xx***xxxxx",
    "label": false,
-   "final": "Um... after all..."
+   "final": "Um... after all,"
   },
   "C8:3622": {
    "end": "C8:3638",
@@ -65758,7 +65758,7 @@
    ],
    "jp": "[name1]xxxxxxxxxxxxxxx,xxxxxxxxxxx***",
    "label": false,
-   "final": "[name1] wasn't much of a talker, but she had another weapon. It was..."
+   "final": "[name1] wasn't much of a talker, but she had another weapon. It was"
   },
   "C6:2EF6": {
    "end": "C6:2F18",
