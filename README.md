@@ -4,7 +4,8 @@ An English translation of *Princess Maker: Legend of Another World*, the 1995 Su
 optional patches that fix bugs in the original game and rework its Quest mode.
 
 This repository holds the source: the patch code, the English script, the English font and the tools that patch
-**your own copy** of the game. It does not contain the game, and no patch files are released.
+**your own copy** of the game. It does not contain the game. BPS patches are available in
+[releases](https://github.com/moonanon/princess-maker-another-world-en/releases).
 
 The script is localized rather than translated word for word: it aims to read the way a good English release of a
 Super Nintendo game from the mid-90s would, with natural dialogue, each character's own voice, and short menu words,
@@ -81,6 +82,17 @@ she becomes without the rules is half the fun, so consider saving it for after y
 
 **You will mess up**, and you'll learn from it. She might fall in with a bad crowd, get arrested, or run away from
 home, and that's all part of the Princess Maker experience. Save often and try again.
+
+## Applying the patch
+
+You'll need your own dump of the game (a 2 MiB `.sfc` with no copier header, md5 `135ad0c718e88aaa9de9ce848b47753a`) and a BPS patcher like [Flips](https://github.com/Alcaro/Flips). Grab the
+`.bps` file from the [latest release](https://github.com/moonanon/princess-maker-another-world-en/releases/latest), open it in Flips, pick your
+dump, and it'll save a patched copy that's ready to play. If Flips says the patch isn't intended for your file, you've got a
+different version of the game or a bad dump.
+
+There are three patches, and you only need one: `another-world-en` is just the translation, `another-world-en-bugfix` also
+fixes bugs in the original game, and `another-world-en-questing` adds the Quest rework and dummied birthday events on top
+of that. The hair patch is still a work in progress, so for now you'll have to build it from source.
 
 ## Requirements
 

@@ -15,7 +15,7 @@ src/text/*
 !src/text/known-problems.json
 !src/text/unchecked-windows.txt
 
-# Local test ROMs (ips.py apply); patches are not released
+# Local test ROMs (ips.py apply); this is not the released patch
 dist/
 .venv/
 
