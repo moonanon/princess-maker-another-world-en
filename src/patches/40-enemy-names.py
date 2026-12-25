@@ -15,8 +15,8 @@ AT = 0xC3FE00
 SPACE = 0x50  # a one-byte code no name-entry cell uses: a space in an English name
 NAMES = ['Red Dragon', 'Blue Dragon', 'White Dragon', 'Merman', 'Harpy', 'Demon', 'Bandit', 'Banshee', 'War God',
          'Wolf', 'Silver Wolf', 'Traveler', 'Mage', 'Kidnapper', 'Soldier', 'Outlaw', 'Outlaw', 'Fang Rabbit',
-         'Sand Clam', 'Young Dragon', 'Old Dragon', 'Ghost Knight', 'Rosalie', 'Leon', 'Lian', 'Medinia', 'Jogja',
-         'Bathurst', 'Legion', 'Yuri', 'Pugachev', 'Negros', 'Marta', 'Marie']
+         'Sand Clam', 'Young Dragon', 'Old Dragon', 'Ghost Knight', 'Rosalie', 'Leon', 'Lianne', 'Medinia', 'Jogja',
+         'Bathurst', 'Legion', 'Yuri', 'Pugachev', 'Negros', 'Martha', 'Marie']
 
 
 def codes() -> dict[str, int]:

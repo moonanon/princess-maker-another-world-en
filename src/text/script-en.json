@@ -7566,7 +7566,7 @@
    ],
    "jp": "xxxxxxxxxxxxxxxxxxxxxxxx,[name1]xxxxxxxxxxx",
    "label": false,
-   "final": "You received a 10000 Gold gift from the Dragon Grandpa. [name1]'s Morality fell by 30."
+   "final": "You received a 10000 Gold gift from Grandpa Dragon. [name1]'s Morality fell by 30."
   },
   "C0:529B": {
    "end": "C0:52AA",
@@ -23977,7 +23977,7 @@
    "end": "C2:6A9C",
    "jp": "xxxxxxxx,xxxxxxxxxxxx",
    "label": false,
-   "final": "She sought out the Demon Lord and bravely confronted him."
+   "final": "She sought out the Demon King and bravely confronted him."
   },
   "C2:6AA0": {
    "end": "C2:6AC8",
@@ -23999,7 +23999,7 @@
    "end": "C2:6AC8",
    "jp": "xxxxxxxxxxxxxxx",
    "label": false,
-   "final": " somehow managed to defeat the Demon Lord."
+   "final": " somehow managed to defeat the Demon King."
   },
   "C2:6ACC": {
    "end": "C2:6AE1",
@@ -28181,7 +28181,7 @@
    "end": "C3:3633",
    "jp": "xxxxxxxxxxxx",
    "label": false,
-   "final": "She quickly drained the Demon Lord's goblet."
+   "final": "She quickly drained the Demon King's goblet."
   },
   "C3:363F": {
    "end": "C3:3655",
@@ -28917,7 +28917,7 @@
    "end": "C3:3EA1",
    "jp": "xxxxxxx*xxxx",
    "label": false,
-   "final": "The Fire Sprite King, Aelius."
+   "final": "The Fire Sprite King, Arius."
   },
   "C3:3EA6": {
    "end": "C3:3EBF",
@@ -51425,7 +51425,7 @@
    "end": "C8:34D4",
    "jp": "xxxxxx-xxxxxxxx",
    "label": false,
-   "final": "She will become the wife of Lord Garuba."
+   "final": "She will become the wife of Lord Galbar."
   },
   "C8:34E2": {
    "end": "C8:3510",
